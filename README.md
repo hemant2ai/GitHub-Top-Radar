@@ -11,7 +11,7 @@
 
 ---
 
-## ✨ What Makes This Addictive
+## ✨ What Makes This Useful
 
 - **Transparent Radar Score (`0–100`):** Combines total stars, star velocity (`stars/day`), real developer forks, and recent commit freshness so both **Legendary** projects and **2026 Rising Rockets** shine.
 - **Topic & Region Leaderboards:** Filter by `AI & LLMs`, `Python & Data`, `Web & Full-Stack`, `DevOps & Cloud`, `Systems & Rust`, `Cybersecurity`, and regions (`India`, `USA`, `Europe`, `APAC`, `Global`).
