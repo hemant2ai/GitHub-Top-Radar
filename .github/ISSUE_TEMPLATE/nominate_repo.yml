@@ -1,0 +1,47 @@
+name: Nominate a GitHub Repository
+description: Suggest an awesome, rising, or regional repository to feature on GitHub Top Radar.
+title: "[Nomination]: <owner/repo>"
+labels: ["repo-nomination"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (owner/repo)
+      placeholder: e.g. frappe/erpnext or langchain-ai/langchain
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Primary Topic
+      options:
+        - AI & LLMs
+        - Python & Data
+        - Web & Full-Stack
+        - DevOps & Cloud
+        - Cybersecurity
+        - Systems & Rust
+        - Learning & Interviews
+        - Open Source Tools
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Builder / Org Region
+      options:
+        - Global
+        - India
+        - USA
+        - Europe
+        - APAC
+        - Americas
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why should developers check out this repo?
+      placeholder: Briefly describe what makes it valuable or unique.
+    validations:
+      required: false

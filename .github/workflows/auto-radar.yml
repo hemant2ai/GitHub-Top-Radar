@@ -1,0 +1,46 @@
+name: Auto-Sync Top Repos
+
+on:
+  schedule:
+    # Auto-sync every 6 hours
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "nominations.json"
+      - "ranker.py"
+      - "sync_radar.py"
+      - "updater.py"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync live GitHub rankings, owner regions, CSV, JSON & README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python updater.py --fast
+
+      - name: Commit and push updates if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Repos.csv data/radar.json data/owner_regions.json README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-sync live GitHub Top Radar"
+            git push
+          else
+            echo "No changes to commit."
+          fi

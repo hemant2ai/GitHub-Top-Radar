@@ -1,0 +1,10 @@
+[
+  { "repo": "frappe/erpnext", "region": "India", "topic": "Web & Full-Stack" },
+  { "repo": "hoppscotch/hoppscotch", "region": "India", "topic": "Web & Full-Stack" },
+  { "repo": "ToolJet/ToolJet", "region": "India", "topic": "AI & LLMs" },
+  { "repo": "langchain-ai/langchain", "region": "USA", "topic": "AI & LLMs" },
+  { "repo": "tiangolo/fastapi", "region": "Europe", "topic": "Python & Data" },
+  { "repo": "vercel/next.js", "region": "USA", "topic": "Web & Full-Stack" },
+  { "repo": "ollama/ollama", "region": "USA", "topic": "AI & LLMs" },
+  { "repo": "huggingface/transformers", "region": "Europe", "topic": "AI & LLMs" }
+]

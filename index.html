@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Top Radar — Live Repo Rankings, Regional Spotlights &amp; Repo Battle</title>
+  <style>
+    :root {
+      --bg: #080c18;
+      --surface: #11172a;
+      --surface-2: #17203a;
+      --border: #263357;
+      --text: #eef2ff;
+      --muted: #9aa8cc;
+      --accent: #f59e0b;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #1b1742 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 28px 20px 64px; }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: clamp(1.65rem, 3vw, 2.25rem); letter-spacing: -0.02em; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.97rem; max-width: 720px; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--blue); }
+    .btn-primary { background: #d97706; border-color: #d97706; color: #fff; }
+    .btn-primary:hover { background: #b45309; }
+    .btn-gem { background: linear-gradient(135deg, #6366f1, #ec4899); border: none; color: #fff; }
+    .btn-gem:hover { opacity: 0.92; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; border-radius: 8px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .kpi-label { color: var(--muted); font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin-top: 4px; }
+
+    .spotlight-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--blue); color: var(--text); }
+    .chip.active { background: rgba(56, 189, 248, 0.18); border-color: var(--blue); color: #fff; }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 2fr repeat(5, minmax(125px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .controls { grid-template-columns: repeat(3, 1fr); }
+      .controls input { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+
+    .controls input, .controls select, .battle-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.89rem;
+      outline: none;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .meta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 980px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; vertical-align: middle; }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody tr:hover { background: rgba(56, 189, 248, 0.05); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .repo-title { font-weight: 700; color: #fff; text-decoration: none; }
+    .repo-title:hover { color: var(--blue); text-decoration: underline; }
+    .sub-text { color: var(--muted); font-size: 0.8rem; margin-top: 2px; max-width: 390px; }
+    .flex-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-rocket { background: rgba(244, 114, 182, 0.18); color: #f472b6; }
+    .badge-legend { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    .badge-gem { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .badge-pick { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .badge-community { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 48px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .action-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .action-btn:hover { border-color: var(--blue); color: #fff; }
+    .action-btn.active { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fbbf24; }
+
+    .pagination-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .battle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    @media (max-width: 780px) { .battle-grid { grid-template-columns: 1fr; } }
+
+    .battle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .battle-card.winner { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .empty-state { text-align: center; padding: 38px 20px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>GitHub Top Radar</h1>
+        <p class="subtitle">
+          Auto-updated rankings of the best GitHub repositories across Topics, Regions, and Rising Velocity — with Community Nominations &amp; Repo Battle Mode.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-gem" id="surprise-btn">🎲 Surprise Me (Gem)</button>
+        <a class="btn" href="Repos.csv" download>Download CSV</a>
+        <a class="btn" href="https://github.com/hemant2ai/GitHub-Top-Radar" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+        <a class="btn btn-primary" href="https://github.com/hemant2ai/GitHub-Top-Radar/issues/new/choose" target="_blank" rel="noopener noreferrer">+ Nominate Repo</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Tracked Repositories</div>
+        <div class="kpi-value" id="kpi-total">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Rising Rockets</div>
+        <div class="kpi-value" id="kpi-rising">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Topics / Regions</div>
+        <div class="kpi-value" id="kpi-coverage">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">My Bookmarks</div>
+        <div class="kpi-value" id="kpi-saved">0</div>
+      </div>
+    </section>
+
+    <div id="gem-spotlight" class="spotlight-card" hidden>
+      <div>
+        <div class="sub-text" style="color: #e9d5ff; font-weight: 700;">🎲 GEM SPOTLIGHT</div>
+        <div id="gem-title" style="font-size: 1.08rem; font-weight: 700;"></div>
+        <div id="gem-desc" class="sub-text" style="color: #dbeafe; max-width: 780px;"></div>
+      </div>
+      <div class="flex-badges">
+        <a id="gem-link" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
+        <button type="button" class="btn btn-sm" id="gem-next-btn">Next Gem</button>
+      </div>
+    </div>
+
+    <nav class="tabs" aria-label="Views">
+      <button type="button" class="tab-btn active" data-tab="leaderboard">🏆 Leaderboards</button>
+      <button type="button" class="tab-btn" data-tab="battle">⚔️ Repo Battle (Compare)</button>
+    </nav>
+
+    <section id="leaderboard-panel">
+      <div class="chips" aria-label="Quick filters">
+        <button type="button" class="chip active" id="chip-all">All Ranked</button>
+        <button type="button" class="chip" id="chip-rising">🚀 Rising Rockets</button>
+        <button type="button" class="chip" id="chip-gems">💎 Hidden Gems</button>
+        <button type="button" class="chip" id="chip-ai">🤖 AI &amp; LLMs</button>
+        <button type="button" class="chip" id="chip-py">🐍 Python &amp; Data</button>
+        <button type="button" class="chip" id="chip-india">🇮🇳 India</button>
+        <button type="button" class="chip" id="chip-usa">🇺🇸 USA</button>
+        <button type="button" class="chip" id="chip-europe">🇪🇺 Europe</button>
+        <button type="button" class="chip" id="chip-saved">⭐ Bookmarks</button>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="search" placeholder="Search repo, description, tag, language..." />
+        <select id="topic-filter" aria-label="Filter by topic">
+          <option value="all">All Topics</option>
+        </select>
+        <select id="region-filter" aria-label="Filter by region">
+          <option value="all">All Regions</option>
+        </select>
+        <select id="tier-filter" aria-label="Filter by tier">
+          <option value="all">All Tiers</option>
+          <option value="Rising Rocket">Rising Rocket</option>
+          <option value="Legendary">Legendary</option>
+          <option value="Hidden Gem">Hidden Gem</option>
+          <option value="Top Pick">Top Pick</option>
+        </select>
+        <select id="lang-filter" aria-label="Filter by language">
+          <option value="all">All Languages</option>
+        </select>
+        <select id="sort-by" aria-label="Sort repositories">
+          <option value="score">Sort: Radar Score</option>
+          <option value="stars">Sort: Most Stars</option>
+          <option value="velocity">Sort: Fastest Rising (Stars/Day)</option>
+          <option value="recent">Sort: Recently Pushed</option>
+        </select>
+      </div>
+
+      <div class="meta-bar">
+        <span id="result-count">Loading repository rankings...</span>
+        <div class="meta-actions">
+          <span id="last-updated"></span>
+          <button type="button" class="btn btn-sm" id="copy-link-btn">Copy Share Link</button>
+          <button type="button" class="btn btn-sm" id="reset-btn">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Repository</th>
+              <th>Topic &amp; Region</th>
+              <th>Language</th>
+              <th>Stars &amp; Velocity</th>
+              <th>Radar Score</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="repos-body"></tbody>
+        </table>
+        <div id="repos-empty" class="empty-state" hidden>
+          No repositories matched those filters. Click "Reset" to return to the full leaderboard.
+        </div>
+        <div id="pagination-bar" class="pagination-bar" hidden>
+          <span id="pagination-info" class="sub-text" style="font-size: 0.88rem;"></span>
+          <button type="button" class="btn btn-sm" id="load-more-btn">Load 50 More</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="battle-panel" hidden>
+      <p class="subtitle">Pick any two repositories to compare Stars, Forks, Growth Velocity, Freshness, and overall Radar Score side-by-side.</p>
+      <div class="battle-grid">
+        <div>
+          <label class="sub-text" for="battle-a">Contender A</label>
+          <select id="battle-a" class="battle-select"></select>
+        </div>
+        <div>
+          <label class="sub-text" for="battle-b">Contender B</label>
+          <select id="battle-b" class="battle-select"></select>
+        </div>
+      </div>
+      <div class="battle-grid" id="battle-cards"></div>
+    </section>
+  </div>
+
+  <script>
+    const BOOKMARKS_KEY = "github_top_radar_bookmarks_v1";
+    const PAGE_SIZE = 50;
+
+    let allRepos = [];
+    let bookmarks = loadBookmarks();
+    let savedOnly = false;
+    let visibleLimit = PAGE_SIZE;
+    let battlePair = ["", ""];
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(BOOKMARKS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function saveBookmarks() {
+      try { localStorage.setItem(BOOKMARKS_KEY, JSON.stringify([...bookmarks])); } catch (_) {}
+      document.getElementById("kpi-saved").textContent = String(bookmarks.size);
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString();
+    }
+
+    function medal(rank) {
+      if (rank === 1) return "🥇 #1";
+      if (rank === 2) return "🥈 #2";
+      if (rank === 3) return "🥉 #3";
+      return `#${rank}`;
+    }
+
+    function tierBadgeClass(tier) {
+      if (tier === "Rising Rocket") return "badge badge-rocket";
+      if (tier === "Legendary") return "badge badge-legend";
+      if (tier === "Hidden Gem") return "badge badge-gem";
+      return "badge badge-pick";
+    }
+
+    async function loadData() {
+      const resp = await fetch("data/radar.json", { cache: "no-store" });
+      const payload = await resp.json();
+      allRepos = payload.repos || [];
+      if (payload.as_of_date) {
+        document.getElementById("last-updated").textContent = `Last synced: ${payload.as_of_date}`;
+      }
+    }
+
+    function populateControls() {
+      const fillSelect = (id, values) => {
+        const sel = document.getElementById(id);
+        values.forEach(v => {
+          const o = document.createElement("option");
+          o.value = v;
+          o.textContent = v;
+          sel.appendChild(o);
+        });
+      };
+
+      const topics = [...new Set(allRepos.map(r => r.topic).filter(Boolean))].sort();
+      const regions = [...new Set(allRepos.map(r => r.region).filter(Boolean))].sort();
+      const langs = [...new Set(allRepos.map(r => r.language).filter(Boolean))].sort();
+      fillSelect("topic-filter", topics);
+      fillSelect("region-filter", regions);
+      fillSelect("lang-filter", langs);
+
+      document.getElementById("kpi-total").textContent = String(allRepos.length);
+      document.getElementById("kpi-rising").textContent = String(allRepos.filter(r => r.tier === "Rising Rocket").length);
+      document.getElementById("kpi-coverage").textContent = `${topics.length} / ${regions.length}`;
+      document.getElementById("kpi-saved").textContent = String(bookmarks.size);
+
+      // Populate Battle dropdowns
+      const names = allRepos.map(r => r.full_name);
+      ["battle-a", "battle-b"].forEach((id, idx) => {
+        const sel = document.getElementById(id);
+        names.forEach(name => {
+          const o = document.createElement("option");
+          o.value = name;
+          o.textContent = name;
+          sel.appendChild(o);
+        });
+        if (names.length > idx) {
+          sel.value = names[idx];
+          battlePair[idx] = names[idx];
+        }
+      });
+    }
+
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("saved") === "1") savedOnly = true;
+      if (params.get("tab") === "battle") switchTab("battle", false);
+      const map = { q: "search", topic: "topic-filter", region: "region-filter", tier: "tier-filter", lang: "lang-filter", sort: "sort-by" };
+      for (const [k, id] of Object.entries(map)) {
+        const val = params.get(k);
+        if (!val) continue;
+        const el = document.getElementById(id);
+        if (el.tagName === "INPUT" || [...el.options].some(o => o.value === val)) el.value = val;
+      }
+    }
+
+    function syncUrl() {
+      const defaults = { q: "", topic: "all", region: "all", tier: "all", lang: "all", sort: "score" };
+      const values = {
+        q: document.getElementById("search").value.trim(),
+        topic: document.getElementById("topic-filter").value,
+        region: document.getElementById("region-filter").value,
+        tier: document.getElementById("tier-filter").value,
+        lang: document.getElementById("lang-filter").value,
+        sort: document.getElementById("sort-by").value
+      };
+      const params = new URLSearchParams();
+      for (const [k, v] of Object.entries(values)) {
+        if (v && v !== defaults[k]) params.set(k, v);
+      }
+      if (savedOnly) params.set("saved", "1");
+      const qs = params.toString();
+      history.replaceState(null, "", qs ? `${window.location.pathname}?${qs}` : window.location.pathname);
+    }
+
+    function updateChips() {
+      const q = document.getElementById("search").value.trim();
+      const topic = document.getElementById("topic-filter").value;
+      const region = document.getElementById("region-filter").value;
+      const tier = document.getElementById("tier-filter").value;
+      const lang = document.getElementById("lang-filter").value;
+
+      const isAll = !q && topic === "all" && region === "all" && tier === "all" && lang === "all" && !savedOnly;
+      document.getElementById("chip-all").classList.toggle("active", isAll);
+      document.getElementById("chip-rising").classList.toggle("active", tier === "Rising Rocket");
+      document.getElementById("chip-gems").classList.toggle("active", tier === "Hidden Gem");
+      document.getElementById("chip-ai").classList.toggle("active", topic === "AI & LLMs");
+      document.getElementById("chip-py").classList.toggle("active", topic === "Python & Data");
+      document.getElementById("chip-india").classList.toggle("active", region === "India");
+      document.getElementById("chip-usa").classList.toggle("active", region === "USA");
+      document.getElementById("chip-europe").classList.toggle("active", region === "Europe");
+      document.getElementById("chip-saved").classList.toggle("active", savedOnly);
+    }
+
+    function switchTab(tab, updateUrl = true) {
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      document.getElementById("leaderboard-panel").hidden = tab !== "leaderboard";
+      document.getElementById("battle-panel").hidden = tab !== "battle";
+      if (tab === "battle") renderBattle();
+      if (updateUrl) syncUrl();
+    }
+
+    function resetFilters() {
+      document.getElementById("search").value = "";
+      document.getElementById("topic-filter").value = "all";
+      document.getElementById("region-filter").value = "all";
+      document.getElementById("tier-filter").value = "all";
+      document.getElementById("lang-filter").value = "all";
+      document.getElementById("sort-by").value = "score";
+      savedOnly = false;
+      visibleLimit = PAGE_SIZE;
+    }
+
+    function showGem() {
+      const pool = allRepos.filter(r => r.tier === "Hidden Gem" || r.tier === "Rising Rocket");
+      const list = pool.length ? pool : allRepos;
+      if (!list.length) return;
+      const pick = list[Math.floor(Math.random() * list.length)];
+      document.getElementById("gem-spotlight").hidden = false;
+      document.getElementById("gem-title").textContent = `${pick.full_name} — ★ ${fmtNum(pick.stars)} (${pick.velocity}/day | Score ${pick.radar_score})`;
+      document.getElementById("gem-desc").textContent = pick.description || `${pick.topic} · ${pick.region}`;
+      document.getElementById("gem-link").href = pick.url;
+    }
+
+    function renderLeaderboard() {
+      syncUrl();
+      updateChips();
+
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const topic = document.getElementById("topic-filter").value;
+      const region = document.getElementById("region-filter").value;
+      const tier = document.getElementById("tier-filter").value;
+      const lang = document.getElementById("lang-filter").value;
+      const sort = document.getElementById("sort-by").value;
+
+      const filtered = allRepos.filter(r => {
+        if (topic !== "all" && r.topic !== topic) return false;
+        if (region !== "all" && r.region !== region) return false;
+        if (tier !== "all" && r.tier !== tier) return false;
+        if (lang !== "all" && r.language !== lang) return false;
+        if (savedOnly && !bookmarks.has(r.full_name)) return false;
+        if (q) {
+          const hay = `${r.full_name} ${r.description} ${r.topic} ${r.region} ${r.language} ${(r.topics || []).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sort === "stars") return b.stars - a.stars;
+        if (sort === "velocity") return b.velocity - a.velocity || b.stars - a.stars;
+        if (sort === "recent") return (b.pushed_at || "").localeCompare(a.pushed_at || "");
+        return b.radar_score - a.radar_score || b.stars - a.stars;
+      });
+
+      const pageRows = filtered.slice(0, visibleLimit);
+      const tbody = document.getElementById("repos-body");
+      tbody.innerHTML = "";
+      document.getElementById("repos-empty").hidden = filtered.length > 0;
+      document.getElementById("result-count").textContent = `Showing ${pageRows.length} of ${filtered.length} matching repos`;
+
+      const remaining = filtered.length - pageRows.length;
+      document.getElementById("pagination-bar").hidden = remaining <= 0;
+      if (remaining > 0) {
+        document.getElementById("pagination-info").textContent = `${remaining} more repository(ies)`;
+        document.getElementById("load-more-btn").textContent = `Load ${Math.min(PAGE_SIZE, remaining)} More`;
+      }
+
+      pageRows.forEach((r, idx) => {
+        const tr = document.createElement("tr");
+
+        const tdRank = document.createElement("td");
+        tdRank.style.fontWeight = "700";
+        tdRank.textContent = medal(idx + 1);
+
+        const tdRepo = document.createElement("td");
+        const link = document.createElement("a");
+        link.className = "repo-title";
+        link.href = r.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = r.full_name;
+        const badges = document.createElement("div");
+        badges.className = "flex-badges";
+        badges.style.marginTop = "4px";
+        const tierSpan = document.createElement("span");
+        tierSpan.className = tierBadgeClass(r.tier);
+        tierSpan.textContent = r.tier;
+        badges.appendChild(tierSpan);
+        if (r.community_pick) {
+          const cp = document.createElement("span");
+          cp.className = "badge badge-community";
+          cp.textContent = "Community Pick";
+          badges.appendChild(cp);
+        }
+        const desc = document.createElement("div");
+        desc.className = "sub-text";
+        desc.textContent = r.description;
+        tdRepo.append(link, badges, desc);
+
+        const tdMeta = document.createElement("td");
+        const topDiv = document.createElement("div");
+        topDiv.textContent = r.topic;
+        const regSub = document.createElement("div");
+        regSub.className = "sub-text";
+        regSub.textContent = `Region: ${r.region}`;
+        tdMeta.append(topDiv, regSub);
+
+        const tdLang = document.createElement("td");
+        tdLang.textContent = r.language || "Multi";
+
+        const tdStats = document.createElement("td");
+        const starDiv = document.createElement("div");
+        starDiv.style.fontWeight = "600";
+        starDiv.textContent = `★ ${fmtNum(r.stars)}`;
+        const velSub = document.createElement("div");
+        velSub.className = "sub-text";
+        velSub.textContent = `${r.velocity}/day · ⑂ ${fmtNum(r.forks)}`;
+        tdStats.append(starDiv, velSub);
+
+        const tdScore = document.createElement("td");
+        const pill = document.createElement("span");
+        pill.className = "score-pill";
+        pill.textContent = String(r.radar_score);
+        tdScore.appendChild(pill);
+
+        const tdAct = document.createElement("td");
+        const actWrap = document.createElement("div");
+        actWrap.className = "flex-badges";
+
+        const saveBtn = document.createElement("button");
+        saveBtn.type = "button";
+        const isSaved = bookmarks.has(r.full_name);
+        saveBtn.className = `action-btn${isSaved ? " active" : ""}`;
+        saveBtn.textContent = isSaved ? "★ Saved" : "☆ Save";
+        saveBtn.addEventListener("click", () => {
+          if (bookmarks.has(r.full_name)) bookmarks.delete(r.full_name);
+          else bookmarks.add(r.full_name);
+          saveBookmarks();
+          renderLeaderboard();
+        });
+
+        const battleBtn = document.createElement("button");
+        battleBtn.type = "button";
+        battleBtn.className = "action-btn";
+        battleBtn.textContent = "⚔️ Battle";
+        battleBtn.addEventListener("click", () => {
+          document.getElementById("battle-b").value = document.getElementById("battle-a").value;
+          document.getElementById("battle-a").value = r.full_name;
+          switchTab("battle");
+        });
+
+        actWrap.append(saveBtn, battleBtn);
+        tdAct.appendChild(actWrap);
+
+        tr.append(tdRank, tdRepo, tdMeta, tdLang, tdStats, tdScore, tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderBattle() {
+      const nameA = document.getElementById("battle-a").value;
+      const nameB = document.getElementById("battle-b").value;
+      const repoA = allRepos.find(r => r.full_name === nameA);
+      const repoB = allRepos.find(r => r.full_name === nameB);
+      const container = document.getElementById("battle-cards");
+      container.innerHTML = "";
+      if (!repoA || !repoB) return;
+
+      const winA = repoA.radar_score >= repoB.radar_score;
+      [[repoA, winA], [repoB, !winA && repoB.radar_score > repoA.radar_score]].forEach(([repo, isWinner]) => {
+        const card = document.createElement("div");
+        card.className = `battle-card${isWinner ? " winner" : ""}`;
+
+        const title = document.createElement("h3");
+        title.style.margin = "0 0 6px";
+        title.textContent = `${isWinner ? "🏆 " : ""}${repo.full_name}`;
+
+        const desc = document.createElement("p");
+        desc.className = "sub-text";
+        desc.style.marginBottom = "12px";
+        desc.textContent = repo.description;
+
+        card.append(title, desc);
+
+        const rows = [
+          ["Radar Score", `${repo.radar_score} / 100`],
+          ["Stars", `★ ${fmtNum(repo.stars)}`],
+          ["Velocity", `${repo.velocity} stars/day`],
+          ["Forks", fmtNum(repo.forks)],
+          ["Topic / Region", `${repo.topic} · ${repo.region}`],
+          ["Language / License", `${repo.language} · ${repo.license}`],
+          ["Last Pushed", repo.pushed_at]
+        ];
+        rows.forEach(([k, v]) => {
+          const row = document.createElement("div");
+          row.className = "stat-row";
+          const kl = document.createElement("span");
+          kl.style.color = "var(--muted)";
+          kl.textContent = k;
+          const vl = document.createElement("strong");
+          vl.textContent = v;
+          row.append(kl, vl);
+          card.appendChild(row);
+        });
+
+        const open = document.createElement("a");
+        open.className = "btn btn-sm btn-primary";
+        open.style.marginTop = "12px";
+        open.href = repo.url;
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        open.textContent = "View Repository ↗";
+        card.appendChild(open);
+
+        container.appendChild(card);
+      });
+    }
+
+    async function init() {
+      try {
+        await loadData();
+        populateControls();
+        applyQueryParams();
+        renderLeaderboard();
+      } catch (err) {
+        document.getElementById("result-count").textContent = "Failed to load radar dataset.";
+        console.error(err);
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      ["search", "topic-filter", "region-filter", "tier-filter", "lang-filter", "sort-by"].forEach(id => {
+        const fn = () => { visibleLimit = PAGE_SIZE; renderLeaderboard(); };
+        document.getElementById(id).addEventListener("input", fn);
+        document.getElementById(id).addEventListener("change", fn);
+      });
+
+      document.getElementById("chip-all").addEventListener("click", () => { resetFilters(); renderLeaderboard(); });
+      document.getElementById("chip-rising").addEventListener("click", () => {
+        const el = document.getElementById("tier-filter");
+        el.value = el.value === "Rising Rocket" ? "all" : "Rising Rocket";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-gems").addEventListener("click", () => {
+        const el = document.getElementById("tier-filter");
+        el.value = el.value === "Hidden Gem" ? "all" : "Hidden Gem";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-ai").addEventListener("click", () => {
+        const el = document.getElementById("topic-filter");
+        el.value = el.value === "AI & LLMs" ? "all" : "AI & LLMs";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-py").addEventListener("click", () => {
+        const el = document.getElementById("topic-filter");
+        el.value = el.value === "Python & Data" ? "all" : "Python & Data";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-india").addEventListener("click", () => {
+        const el = document.getElementById("region-filter");
+        el.value = el.value === "India" ? "all" : "India";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-usa").addEventListener("click", () => {
+        const el = document.getElementById("region-filter");
+        el.value = el.value === "USA" ? "all" : "USA";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-europe").addEventListener("click", () => {
+        const el = document.getElementById("region-filter");
+        el.value = el.value === "Europe" ? "all" : "Europe";
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+      document.getElementById("chip-saved").addEventListener("click", () => {
+        savedOnly = !savedOnly;
+        visibleLimit = PAGE_SIZE;
+        renderLeaderboard();
+      });
+
+      document.getElementById("surprise-btn").addEventListener("click", showGem);
+      document.getElementById("gem-next-btn").addEventListener("click", showGem);
+      document.getElementById("load-more-btn").addEventListener("click", () => { visibleLimit += PAGE_SIZE; renderLeaderboard(); });
+      document.getElementById("reset-btn").addEventListener("click", () => { resetFilters(); renderLeaderboard(); });
+      document.getElementById("battle-a").addEventListener("change", renderBattle);
+      document.getElementById("battle-b").addEventListener("change", renderBattle);
+      document.getElementById("copy-link-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("copy-link-btn");
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy Share Link"; }, 1800);
+        } catch (_) {
+          btn.textContent = "Copy failed";
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# Core pipeline (ranker.py, sync_radar.py, updater.py, filter.py, stats.py)
+# uses Python's standard library only — zero external packages required.
