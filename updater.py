@@ -21,6 +21,7 @@ README_PATH = ROOT / "README.md"
 
 CSV_FIELDS = [
     "Rank",
+    "Rank Change",
     "Repository",
     "Topic",
     "Region",
@@ -53,6 +54,51 @@ def _esc(val: str) -> str:
     return val.replace("|", "\\|").replace("\n", " ").strip()
 
 
+def load_previous_ranks(json_path: Path = JSON_PATH) -> dict[str, int]:
+    """Return mapping of ``full_name.lower() -> previous_rank`` from existing radar.json."""
+    if not json_path.exists():
+        return {}
+    try:
+        payload = json.loads(json_path.read_text(encoding="utf-8"))
+        return {
+            str(r["full_name"]).strip().lower(): int(r["rank"])
+            for r in payload.get("repos", [])
+            if isinstance(r, dict) and r.get("full_name") and r.get("rank")
+        }
+    except (OSError, json.JSONDecodeError, ValueError, TypeError):
+        return {}
+
+
+def apply_rank_deltas(repos: list[dict[str, object]], previous_ranks: dict[str, int]) -> list[dict[str, object]]:
+    """Annotate each repo with ``rank_delta`` (int | None) and ``is_new_entry`` (bool)."""
+    has_history = bool(previous_ranks)
+    for r in repos:
+        key = str(r.get("full_name") or "").strip().lower()
+        current_rank = int(r.get("rank") or 0)
+        if not has_history:
+            r["rank_delta"] = 0
+            r["is_new_entry"] = False
+        elif key in previous_ranks:
+            r["rank_delta"] = previous_ranks[key] - current_rank
+            r["is_new_entry"] = False
+        else:
+            r["rank_delta"] = None
+            r["is_new_entry"] = True
+    return repos
+
+
+def format_rank_change(repo: dict[str, object]) -> str:
+    if repo.get("is_new_entry"):
+        return "NEW"
+    delta = repo.get("rank_delta")
+    if isinstance(delta, int):
+        if delta > 0:
+            return f"+{delta}"
+        if delta < 0:
+            return str(delta)
+    return "—"
+
+
 def write_csv(repos: list[dict[str, object]], csv_path: Path = CSV_PATH) -> None:
     with csv_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=CSV_FIELDS)
@@ -61,6 +107,7 @@ def write_csv(repos: list[dict[str, object]], csv_path: Path = CSV_PATH) -> None
             writer.writerow(
                 {
                     "Rank": r["rank"],
+                    "Rank Change": format_rank_change(r),
                     "Repository": r["full_name"],
                     "Topic": r["topic"],
                     "Region": r["region"],
@@ -80,13 +127,22 @@ def write_csv(repos: list[dict[str, object]], csv_path: Path = CSV_PATH) -> None
 
 def _format_table(repos: list[dict[str, object]]) -> str:
     lines = [
-        "| # | Repository | Topic | Region | Language | Stars | Velocity | Radar Score | Tier |",
+        "| # | Move | Repository | Topic | Region | Stars | Velocity | Radar Score | Tier |",
         "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for idx, r in enumerate(repos, start=1):
+        chg = format_rank_change(r)
+        if chg == "NEW":
+            move = "`NEW`"
+        elif chg.startswith("+"):
+            move = f"▲ {chg}"
+        elif chg.startswith("-"):
+            move = f"▼ {chg}"
+        else:
+            move = "—"
         lines.append(
-            f"| {idx} | [{_esc(str(r['full_name']))}]({r['url']}) | {_esc(str(r['topic']))} | "
-            f"{_esc(str(r['region']))} | {_esc(str(r['language']))} | {int(r['stars']):,} | "
+            f"| {idx} | {move} | [{_esc(str(r['full_name']))}]({r['url']}) | {_esc(str(r['topic']))} | "
+            f"{_esc(str(r['region']))} | {int(r['stars']):,} | "
             f"{r['velocity']}/day | **{r['radar_score']}** | `{r['tier']}` |"
         )
     return "\n".join(lines)
@@ -114,16 +170,18 @@ def update_readme(repos: list[dict[str, object]], readme_path: Path = README_PAT
     readme_path.write_text(content, encoding="utf-8")
 
 
-def run_update(*, sleep_sec: float = 0.8) -> dict[str, object]:
+def run_update(*, sleep_sec: float = 0.8, preserve_on_empty: bool = True) -> dict[str, object]:
+    previous_ranks = load_previous_ranks(JSON_PATH)
     repos, owner_regions, warnings = sync_radar(
         nominations_path=NOMINATIONS_PATH,
         owner_regions_path=OWNER_REGIONS_PATH,
         sleep_sec=sleep_sec,
     )
-    if not repos and JSON_PATH.exists():
-        # Preserve previous snapshot if GitHub API rate-limits temporarily
+    if not repos and preserve_on_empty and JSON_PATH.exists():
         existing = json.loads(JSON_PATH.read_text(encoding="utf-8"))
         repos = existing.get("repos", [])
+
+    apply_rank_deltas(repos, previous_ranks)
 
     OWNER_REGIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
     OWNER_REGIONS_PATH.write_text(json.dumps(owner_regions, indent=2, sort_keys=True), encoding="utf-8")

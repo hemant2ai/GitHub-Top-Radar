@@ -12,6 +12,7 @@ from filter import filter_repos
 from ranker import classify_tier, compute_radar_score, infer_region_from_location, infer_topic
 from stats import compute_stats
 from sync_radar import sync_radar
+from updater import apply_rank_deltas, format_rank_change
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,6 +119,18 @@ class TestSyncAndFilters(unittest.TestCase):
             self.assertEqual(len(india), 1)
             self.assertEqual(india[0]["full_name"], "frappe/erpnext")
             self.assertTrue(india[0]["community_pick"])
+
+    def test_rank_deltas_computed_from_previous_snapshot(self) -> None:
+        repos = [
+            {"full_name": "a/one", "rank": 1},
+            {"full_name": "b/two", "rank": 2},
+            {"full_name": "c/new", "rank": 3},
+        ]
+        prev = {"a/one": 3, "b/two": 1}
+        apply_rank_deltas(repos, prev)
+        self.assertEqual(format_rank_change(repos[0]), "+2")
+        self.assertEqual(format_rank_change(repos[1]), "-1")
+        self.assertEqual(format_rank_change(repos[2]), "NEW")
 
     def test_generated_radar_json_if_present(self) -> None:
         json_path = ROOT / "data" / "radar.json"

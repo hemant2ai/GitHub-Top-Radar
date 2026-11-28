@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Top Radar — Live Repo Rankings, Regional Spotlights &amp; Repo Battle</title>
+  <title>GitHub Top Radar — Live Repo Rankings, Hall of Fame &amp; Repo Battle</title>
   <style>
     :root {
       --bg: #080c18;
@@ -97,6 +97,7 @@
 
     .tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
@@ -152,7 +153,7 @@
       .controls { grid-template-columns: 1fr 1fr; }
     }
 
-    .controls input, .controls select, .battle-select {
+    .controls input, .controls select, .battle-select, .custom-repo-input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 10px;
@@ -162,6 +163,7 @@
       font-size: 0.89rem;
       outline: none;
     }
+    .controls input:focus, .controls select:focus, .custom-repo-input:focus { border-color: var(--blue); }
 
     .meta-bar {
       display: flex;
@@ -213,6 +215,9 @@
     .badge-gem { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
     .badge-pick { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .badge-community { background: rgba(167, 139, 250, 0.2); color: #c4b5fd; }
+    .move-new { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .move-up { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+    .move-down { background: rgba(244, 63, 94, 0.18); color: #fb7185; }
 
     .score-pill {
       display: inline-flex;
@@ -251,6 +256,62 @@
       background: var(--surface-2);
     }
 
+    .hof-section-title {
+      margin: 22px 0 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .hof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .hof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hof-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .hof-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px solid rgba(38, 51, 87, 0.55);
+    }
+    .hof-item:last-child { border-bottom: none; }
+
+    .custom-battle-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .custom-battle-bar input { flex: 1 1 280px; }
+
     .battle-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -283,7 +344,7 @@
       <div>
         <h1>GitHub Top Radar</h1>
         <p class="subtitle">
-          Auto-updated rankings of the best GitHub repositories across Topics, Regions, and Rising Velocity — with Community Nominations &amp; Repo Battle Mode.
+          Auto-updated rankings of the best GitHub repositories across Topics, Regions, and Rising Velocity — with Hall of Fame, Repo Battle Mode &amp; Community Nominations.
         </p>
       </div>
       <div class="header-actions">
@@ -326,8 +387,9 @@
     </div>
 
     <nav class="tabs" aria-label="Views">
-      <button type="button" class="tab-btn active" data-tab="leaderboard">🏆 Leaderboards</button>
-      <button type="button" class="tab-btn" data-tab="battle">⚔️ Repo Battle (Compare)</button>
+      <button type="button" class="tab-btn active" data-tab="leaderboard">📊 Leaderboards</button>
+      <button type="button" class="tab-btn" data-tab="hof">🏆 Hall of Fame (Regions &amp; Topics)</button>
+      <button type="button" class="tab-btn" data-tab="battle">⚔️ Repo Battle (Compare Any Repo)</button>
     </nav>
 
     <section id="leaderboard-panel">
@@ -382,7 +444,7 @@
         <table>
           <thead>
             <tr>
-              <th>Rank</th>
+              <th>Rank &amp; Move</th>
               <th>Repository</th>
               <th>Topic &amp; Region</th>
               <th>Language</th>
@@ -403,8 +465,24 @@
       </div>
     </section>
 
+    <section id="hof-panel" hidden>
+      <p class="subtitle">Top 3 repositories in every Region and Topic, ranked by live Radar Score. Click any group to filter the main leaderboard.</p>
+      <h2 class="hof-section-title">🌍 Top Repositories by Region</h2>
+      <div id="hof-regions" class="hof-grid"></div>
+      <h2 class="hof-section-title">🧩 Top Repositories by Topic</h2>
+      <div id="hof-topics" class="hof-grid"></div>
+    </section>
+
     <section id="battle-panel" hidden>
-      <p class="subtitle">Pick any two repositories to compare Stars, Forks, Growth Velocity, Freshness, and overall Radar Score side-by-side.</p>
+      <p class="subtitle">Pick any two tracked repositories — or fetch <strong>any public GitHub repository</strong> live to score and battle it against the leaderboard.</p>
+
+      <div class="custom-battle-bar">
+        <input type="text" id="custom-repo-input" class="custom-repo-input" placeholder="Test any GitHub repo (e.g. hemant2ai/Remote-Jobs-2026 or https://github.com/fastapi/fastapi)" />
+        <button type="button" class="btn btn-sm btn-primary" id="fetch-custom-a">Load as Contender A</button>
+        <button type="button" class="btn btn-sm" id="fetch-custom-b">Load as Contender B</button>
+        <span id="custom-repo-status" class="sub-text" style="margin-top: 0;"></span>
+      </div>
+
       <div class="battle-grid">
         <div>
           <label class="sub-text" for="battle-a">Contender A</label>
@@ -424,10 +502,10 @@
     const PAGE_SIZE = 50;
 
     let allRepos = [];
+    let customRepos = {};
     let bookmarks = loadBookmarks();
     let savedOnly = false;
     let visibleLimit = PAGE_SIZE;
-    let battlePair = ["", ""];
 
     function loadBookmarks() {
       try {
@@ -444,9 +522,7 @@
       document.getElementById("kpi-saved").textContent = String(bookmarks.size);
     }
 
-    function fmtNum(n) {
-      return Number(n || 0).toLocaleString();
-    }
+    function fmtNum(n) { return Number(n || 0).toLocaleString(); }
 
     function medal(rank) {
       if (rank === 1) return "🥇 #1";
@@ -460,6 +536,92 @@
       if (tier === "Legendary") return "badge badge-legend";
       if (tier === "Hidden Gem") return "badge badge-gem";
       return "badge badge-pick";
+    }
+
+    function computeLiveScoreClient(item) {
+      const nowMs = Date.now();
+      const createdMs = Date.parse(item.created_at || "") || (nowMs - 365 * 86400000);
+      const pushedMs = Date.parse(item.pushed_at || "") || nowMs;
+      const ageDays = Math.max(1, (nowMs - createdMs) / 86400000);
+      const stars = Number(item.stargazers_count || 0);
+      const forks = Number(item.forks_count || 0);
+      const velocity = Math.round((stars / ageDays) * 100) / 100;
+
+      const starScore = Math.min(45, (Math.log10(Math.max(stars, 1)) / 5.8) * 45);
+      const velScore = Math.min(25, (Math.log10(Math.max(velocity * 10, 1)) / 3.5) * 25);
+      const forkScore = Math.min(15, (Math.log10(Math.max(forks, 1)) / 4.8) * 15);
+      const daysSincePush = Math.max(0, (nowMs - pushedMs) / 86400000);
+      let freshScore = 0;
+      if (daysSincePush <= 7) freshScore = 15;
+      else if (daysSincePush <= 30) freshScore = 12;
+      else if (daysSincePush <= 90) freshScore = 8;
+      else if (daysSincePush <= 180) freshScore = 4;
+
+      const score = Math.round(Math.min(100, starScore + velScore + forkScore + freshScore) * 10) / 10;
+      return {
+        rank: null,
+        full_name: item.full_name,
+        url: item.html_url,
+        description: item.description || "Fetched live from GitHub API",
+        topic: (item.topics && item.topics[0]) ? item.topics[0] : "Live Lookup",
+        region: "Live GitHub",
+        language: item.language || "Multi",
+        stars,
+        forks,
+        velocity,
+        radar_score: score,
+        tier: stars >= 50000 ? "Legendary" : (velocity >= 20 ? "Rising Rocket" : "Live Repo"),
+        license: (item.license && item.license.spdx_id) || "Other",
+        pushed_at: String(item.pushed_at || "").slice(0, 10),
+        is_custom: true
+      };
+    }
+
+    function parseRepoSlug(raw) {
+      const cleaned = raw.trim().replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\.git$/i, "");
+      const parts = cleaned.split("/").filter(Boolean);
+      if (parts.length < 2) return null;
+      return `${parts[0]}/${parts[1]}`;
+    }
+
+    async function fetchCustomContender(targetSelectId) {
+      const input = document.getElementById("custom-repo-input");
+      const status = document.getElementById("custom-repo-status");
+      const slug = parseRepoSlug(input.value);
+      if (!slug) {
+        status.textContent = "Enter owner/repo (e.g. fastapi/fastapi)";
+        return;
+      }
+      status.textContent = `Fetching ${slug}...`;
+      try {
+        const resp = await fetch(`https://api.github.com/repos/${slug}`, {
+          headers: { Accept: "application/vnd.github+json" }
+        });
+        if (!resp.ok) {
+          status.textContent = `GitHub API returned ${resp.status} for ${slug}`;
+          return;
+        }
+        const item = await resp.json();
+        const normalized = computeLiveScoreClient(item);
+        customRepos[normalized.full_name] = normalized;
+
+        ["battle-a", "battle-b"].forEach(id => {
+          const sel = document.getElementById(id);
+          if (![...sel.options].some(o => o.value === normalized.full_name)) {
+            const opt = document.createElement("option");
+            opt.value = normalized.full_name;
+            opt.textContent = `[Live] ${normalized.full_name}`;
+            sel.insertBefore(opt, sel.firstChild);
+          }
+        });
+
+        document.getElementById(targetSelectId).value = normalized.full_name;
+        status.textContent = `Loaded ${normalized.full_name} (Score ${normalized.radar_score})`;
+        renderBattle();
+      } catch (err) {
+        status.textContent = `Failed to fetch ${slug}`;
+        console.error(err);
+      }
     }
 
     async function loadData() {
@@ -494,7 +656,6 @@
       document.getElementById("kpi-coverage").textContent = `${topics.length} / ${regions.length}`;
       document.getElementById("kpi-saved").textContent = String(bookmarks.size);
 
-      // Populate Battle dropdowns
       const names = allRepos.map(r => r.full_name);
       ["battle-a", "battle-b"].forEach((id, idx) => {
         const sel = document.getElementById(id);
@@ -504,17 +665,15 @@
           o.textContent = name;
           sel.appendChild(o);
         });
-        if (names.length > idx) {
-          sel.value = names[idx];
-          battlePair[idx] = names[idx];
-        }
+        if (names.length > idx) sel.value = names[idx];
       });
     }
 
     function applyQueryParams() {
       const params = new URLSearchParams(window.location.search);
       if (params.get("saved") === "1") savedOnly = true;
-      if (params.get("tab") === "battle") switchTab("battle", false);
+      const tab = params.get("tab");
+      if (tab === "battle" || tab === "hof") switchTab(tab, false);
       const map = { q: "search", topic: "topic-filter", region: "region-filter", tier: "tier-filter", lang: "lang-filter", sort: "sort-by" };
       for (const [k, id] of Object.entries(map)) {
         const val = params.get(k);
@@ -565,7 +724,9 @@
     function switchTab(tab, updateUrl = true) {
       document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
       document.getElementById("leaderboard-panel").hidden = tab !== "leaderboard";
+      document.getElementById("hof-panel").hidden = tab !== "hof";
       document.getElementById("battle-panel").hidden = tab !== "battle";
+      if (tab === "hof") renderHallOfFame();
       if (tab === "battle") renderBattle();
       if (updateUrl) syncUrl();
     }
@@ -590,6 +751,29 @@
       document.getElementById("gem-title").textContent = `${pick.full_name} — ★ ${fmtNum(pick.stars)} (${pick.velocity}/day | Score ${pick.radar_score})`;
       document.getElementById("gem-desc").textContent = pick.description || `${pick.topic} · ${pick.region}`;
       document.getElementById("gem-link").href = pick.url;
+    }
+
+    function createMoveBadge(r) {
+      if (r.is_new_entry) {
+        const b = document.createElement("span");
+        b.className = "badge move-new";
+        b.textContent = "NEW";
+        return b;
+      }
+      const d = Number(r.rank_delta || 0);
+      if (d > 0) {
+        const b = document.createElement("span");
+        b.className = "badge move-up";
+        b.textContent = `▲ +${d}`;
+        return b;
+      }
+      if (d < 0) {
+        const b = document.createElement("span");
+        b.className = "badge move-down";
+        b.textContent = `▼ ${d}`;
+        return b;
+      }
+      return null;
     }
 
     function renderLeaderboard() {
@@ -640,8 +824,14 @@
         const tr = document.createElement("tr");
 
         const tdRank = document.createElement("td");
-        tdRank.style.fontWeight = "700";
-        tdRank.textContent = medal(idx + 1);
+        const rankWrap = document.createElement("div");
+        rankWrap.className = "flex-badges";
+        const rankTxt = document.createElement("strong");
+        rankTxt.textContent = medal(idx + 1);
+        rankWrap.appendChild(rankTxt);
+        const moveBadge = createMoveBadge(r);
+        if (moveBadge) rankWrap.appendChild(moveBadge);
+        tdRank.appendChild(rankWrap);
 
         const tdRepo = document.createElement("td");
         const link = document.createElement("a");
@@ -728,11 +918,84 @@
       });
     }
 
+    function buildHofCards(containerId, groupField, filterSelectId, preferredOrder) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      const groups = {};
+      for (const r of allRepos) {
+        const key = r[groupField] || "Other";
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(r);
+      }
+      const keys = Object.keys(groups).sort((a, b) => {
+        const ia = preferredOrder.indexOf(a);
+        const ib = preferredOrder.indexOf(b);
+        if (ia !== -1 || ib !== -1) return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        return groups[b].length - groups[a].length;
+      });
+
+      for (const key of keys) {
+        const list = groups[key].slice().sort((a, b) => b.radar_score - a.radar_score || b.stars - a.stars);
+        const card = document.createElement("div");
+        card.className = "hof-card";
+
+        const head = document.createElement("div");
+        head.className = "hof-card-head";
+        const title = document.createElement("strong");
+        title.textContent = `${key} (${list.length})`;
+        const viewBtn = document.createElement("button");
+        viewBtn.type = "button";
+        viewBtn.className = "btn btn-sm";
+        viewBtn.textContent = "View all →";
+        viewBtn.addEventListener("click", () => {
+          resetFilters();
+          document.getElementById(filterSelectId).value = key;
+          switchTab("leaderboard");
+          renderLeaderboard();
+        });
+        head.append(title, viewBtn);
+
+        const body = document.createElement("div");
+        list.slice(0, 3).forEach((r, idx) => {
+          const item = document.createElement("div");
+          item.className = "hof-item";
+          const left = document.createElement("div");
+          const a = document.createElement("a");
+          a.className = "repo-title";
+          a.style.fontSize = "0.88rem";
+          a.href = r.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = `${medal(idx + 1)} ${r.full_name}`;
+          const sub = document.createElement("div");
+          sub.className = "sub-text";
+          sub.textContent = `★ ${fmtNum(r.stars)} · ${r.language}`;
+          left.append(a, sub);
+
+          const score = document.createElement("span");
+          score.className = "score-pill";
+          score.textContent = String(r.radar_score);
+          item.append(left, score);
+          body.appendChild(item);
+        });
+
+        card.append(head, body);
+        container.appendChild(card);
+      }
+    }
+
+    function renderHallOfFame() {
+      buildHofCards("hof-regions", "region", "region-filter", ["India", "USA", "Europe", "APAC", "Americas", "Global"]);
+      buildHofCards("hof-topics", "topic", "topic-filter", ["AI & LLMs", "Python & Data", "Web & Full-Stack", "Systems & Rust", "DevOps & Cloud", "Cybersecurity", "Learning & Interviews"]);
+    }
+
+    function findRepoByName(name) {
+      return customRepos[name] || allRepos.find(r => r.full_name === name);
+    }
+
     function renderBattle() {
-      const nameA = document.getElementById("battle-a").value;
-      const nameB = document.getElementById("battle-b").value;
-      const repoA = allRepos.find(r => r.full_name === nameA);
-      const repoB = allRepos.find(r => r.full_name === nameB);
+      const repoA = findRepoByName(document.getElementById("battle-a").value);
+      const repoB = findRepoByName(document.getElementById("battle-b").value);
       const container = document.getElementById("battle-cards");
       container.innerHTML = "";
       if (!repoA || !repoB) return;
@@ -755,6 +1018,7 @@
 
         const rows = [
           ["Radar Score", `${repo.radar_score} / 100`],
+          ["Chart Rank", repo.rank ? `#${repo.rank}` : "Live Lookup (Unranked)"],
           ["Stars", `★ ${fmtNum(repo.stars)}`],
           ["Velocity", `${repo.velocity} stars/day`],
           ["Forks", fmtNum(repo.forks)],
@@ -854,6 +1118,8 @@
         renderLeaderboard();
       });
 
+      document.getElementById("fetch-custom-a").addEventListener("click", () => fetchCustomContender("battle-a"));
+      document.getElementById("fetch-custom-b").addEventListener("click", () => fetchCustomContender("battle-b"));
       document.getElementById("surprise-btn").addEventListener("click", showGem);
       document.getElementById("gem-next-btn").addEventListener("click", showGem);
       document.getElementById("load-more-btn").addEventListener("click", () => { visibleLimit += PAGE_SIZE; renderLeaderboard(); });

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T09:52:32.771684+00:00",
+  "generated_at": "2026-11-28T10:05:42.732240+00:00",
   "as_of_date": "2026-11-28",
   "total": 173,
   "repos": [
@@ -12,10 +12,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 481548,
-      "forks": 116930,
+      "stars": 481560,
+      "forks": 116934,
       "open_issues": 1096,
-      "velocity": 2108.58,
+      "velocity": 2108.55,
       "radar_score": 99.1,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -29,7 +29,9 @@
       ],
       "created_at": "2026-04-14",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 2,
@@ -42,8 +44,8 @@
       "language": "TypeScript",
       "stars": 395371,
       "forks": 83015,
-      "open_issues": 9421,
-      "velocity": 1071.52,
+      "open_issues": 9417,
+      "velocity": 1071.49,
       "radar_score": 98.4,
       "tier": "Legendary",
       "license": "MIT",
@@ -57,7 +59,9 @@
       ],
       "created_at": "2025-11-24",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 3,
@@ -68,10 +72,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "JavaScript",
-      "stars": 312086,
-      "forks": 45852,
+      "stars": 312093,
+      "forks": 45853,
       "open_issues": 243,
-      "velocity": 992.72,
+      "velocity": 992.71,
       "radar_score": 97.2,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -85,7 +89,9 @@
       ],
       "created_at": "2026-01-18",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 4,
@@ -96,10 +102,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 266654,
-      "forks": 60538,
-      "open_issues": 54958,
-      "velocity": 540.36,
+      "stars": 266657,
+      "forks": 60539,
+      "open_issues": 54959,
+      "velocity": 540.35,
       "radar_score": 97.0,
       "tier": "Legendary",
       "license": "MIT",
@@ -113,7 +119,9 @@
       ],
       "created_at": "2025-07-22",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 5,
@@ -124,17 +132,19 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Shell",
-      "stars": 334464,
+      "stars": 334470,
       "forks": 28145,
       "open_issues": 257,
-      "velocity": 1122.58,
+      "velocity": 1122.57,
       "radar_score": 96.8,
       "tier": "Rising Rocket",
       "license": "MIT",
       "topics": [],
       "created_at": "2026-02-03",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 6,
@@ -145,8 +155,8 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Shell",
-      "stars": 328610,
-      "forks": 29216,
+      "stars": 328620,
+      "forks": 29217,
       "open_issues": 377,
       "velocity": 792.62,
       "radar_score": 96.8,
@@ -162,7 +172,9 @@
       ],
       "created_at": "2025-10-09",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 7,
@@ -173,10 +185,10 @@
       "topic": "AI & LLMs",
       "region": "APAC",
       "language": "TypeScript",
-      "stars": 288211,
-      "forks": 36006,
+      "stars": 288213,
+      "forks": 36007,
       "open_issues": 0,
-      "velocity": 2695.74,
+      "velocity": 2695.52,
       "radar_score": 96.6,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -188,7 +200,9 @@
       ],
       "created_at": "2026-08-13",
       "pushed_at": "2026-11-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 8,
@@ -216,7 +230,9 @@
       ],
       "created_at": "2016-03-20",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 9,
@@ -228,16 +244,18 @@
       "region": "Americas",
       "language": "Rust",
       "stars": 194706,
-      "forks": 107047,
+      "forks": 107045,
       "open_issues": 1,
-      "velocity": 804.45,
+      "velocity": 804.42,
       "radar_score": 96.0,
       "tier": "Rising Rocket",
       "license": "MIT",
       "topics": [],
       "created_at": "2026-03-31",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 10,
@@ -248,7 +266,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 229689,
+      "stars": 229691,
       "forks": 31286,
       "open_issues": 4126,
       "velocity": 398.37,
@@ -258,7 +276,9 @@
       "topics": [],
       "created_at": "2025-04-30",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 11,
@@ -272,7 +292,7 @@
       "stars": 459694,
       "forks": 47352,
       "open_issues": 149,
-      "velocity": 105.52,
+      "velocity": 105.51,
       "radar_score": 95.1,
       "tier": "Legendary",
       "license": "BSD-3-Clause",
@@ -286,7 +306,9 @@
       ],
       "created_at": "2014-12-24",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 12,
@@ -297,8 +319,8 @@
       "topic": "Learning & Interviews",
       "region": "Global",
       "language": "Markdown",
-      "stars": 566092,
-      "forks": 52875,
+      "stars": 566094,
+      "forks": 52876,
       "open_issues": 647,
       "velocity": 181.15,
       "radar_score": 94.7,
@@ -314,7 +336,9 @@
       ],
       "created_at": "2018-05-09",
       "pushed_at": "2026-11-19",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 13,
@@ -326,7 +350,7 @@
       "region": "Global",
       "language": "Python",
       "stars": 402394,
-      "forks": 67273,
+      "forks": 67272,
       "open_issues": 121,
       "velocity": 83.9,
       "radar_score": 94.4,
@@ -341,7 +365,9 @@
       ],
       "created_at": "2013-10-11",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 14,
@@ -353,7 +379,7 @@
       "region": "Global",
       "language": "TypeScript",
       "stars": 372921,
-      "forks": 45510,
+      "forks": 45509,
       "open_issues": 8,
       "velocity": 105.2,
       "radar_score": 94.4,
@@ -369,7 +395,9 @@
       ],
       "created_at": "2017-03-15",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 15,
@@ -380,10 +408,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "JavaScript",
-      "stars": 200376,
+      "stars": 200384,
       "forks": 11405,
       "open_issues": 347,
-      "velocity": 1183.03,
+      "velocity": 1183.02,
       "radar_score": 93.8,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -397,7 +425,9 @@
       ],
       "created_at": "2026-06-12",
       "pushed_at": "2026-11-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 16,
@@ -411,14 +441,16 @@
       "stars": 142844,
       "forks": 21077,
       "open_issues": 45,
-      "velocity": 546.21,
+      "velocity": 546.19,
       "radar_score": 93.5,
       "tier": "Rising Rocket",
       "license": "MIT",
       "topics": [],
       "created_at": "2026-03-11",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 17,
@@ -429,7 +461,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 155347,
+      "stars": 155350,
       "forks": 16378,
       "open_issues": 88,
       "velocity": 428.04,
@@ -446,7 +478,9 @@
       ],
       "created_at": "2025-11-30",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 18,
@@ -460,14 +494,16 @@
       "stars": 157357,
       "forks": 25101,
       "open_issues": 16522,
-      "velocity": 244.47,
+      "velocity": 244.46,
       "radar_score": 93.3,
       "tier": "Legendary",
       "license": "Other",
       "topics": [],
       "created_at": "2025-02-22",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 19,
@@ -478,10 +514,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Python",
-      "stars": 154383,
-      "forks": 14853,
+      "stars": 154386,
+      "forks": 14854,
       "open_issues": 1758,
-      "velocity": 646.62,
+      "velocity": 646.61,
       "radar_score": 93.3,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -495,7 +531,9 @@
       ],
       "created_at": "2026-04-03",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 20,
@@ -506,10 +544,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Python",
-      "stars": 152461,
-      "forks": 13689,
+      "stars": 152470,
+      "forks": 13690,
       "open_issues": 256,
-      "velocity": 328.97,
+      "velocity": 328.98,
       "radar_score": 93.1,
       "tier": "Legendary",
       "license": "MIT",
@@ -523,7 +561,9 @@
       ],
       "created_at": "2025-08-21",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 21,
@@ -534,10 +574,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 211917,
+      "stars": 211928,
       "forks": 11167,
       "open_issues": 839,
-      "velocity": 221.55,
+      "velocity": 221.56,
       "radar_score": 92.9,
       "tier": "Legendary",
       "license": "AGPL-3.0",
@@ -551,7 +591,9 @@
       ],
       "created_at": "2024-04-15",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 22,
@@ -579,7 +621,9 @@
       ],
       "created_at": "2023-03-16",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 23,
@@ -590,8 +634,8 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Rust",
-      "stars": 157739,
-      "forks": 10310,
+      "stars": 157742,
+      "forks": 10311,
       "open_issues": 768,
       "velocity": 328.06,
       "radar_score": 92.9,
@@ -607,7 +651,9 @@
       ],
       "created_at": "2025-08-04",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 24,
@@ -620,8 +666,8 @@
       "language": "TypeScript",
       "stars": 117688,
       "forks": 19595,
-      "open_issues": 6822,
-      "velocity": 434.62,
+      "open_issues": 6824,
+      "velocity": 434.6,
       "radar_score": 92.8,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -635,7 +681,9 @@
       ],
       "created_at": "2026-03-02",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 25,
@@ -647,7 +695,7 @@
       "region": "Global",
       "language": "Python",
       "stars": 290628,
-      "forks": 36887,
+      "forks": 36886,
       "open_issues": 215,
       "velocity": 82.63,
       "radar_score": 92.5,
@@ -663,7 +711,9 @@
       ],
       "created_at": "2017-04-12",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 26,
@@ -677,7 +727,7 @@
       "stars": 337632,
       "forks": 29152,
       "open_issues": 17,
-      "velocity": 74.43,
+      "velocity": 74.42,
       "radar_score": 92.4,
       "tier": "Legendary",
       "license": "Other",
@@ -691,7 +741,9 @@
       ],
       "created_at": "2014-06-27",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 27,
@@ -702,10 +754,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 143061,
-      "forks": 9155,
-      "open_issues": 10317,
-      "velocity": 558.25,
+      "stars": 143075,
+      "forks": 9156,
+      "open_issues": 10325,
+      "velocity": 558.29,
       "radar_score": 92.4,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -719,7 +771,9 @@
       ],
       "created_at": "2026-03-17",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 28,
@@ -730,7 +784,7 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Rust",
-      "stars": 136672,
+      "stars": 136674,
       "forks": 21660,
       "open_issues": 28878,
       "velocity": 230.02,
@@ -740,7 +794,9 @@
       "topics": [],
       "created_at": "2025-04-13",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 29,
@@ -751,8 +807,8 @@
       "topic": "AI & LLMs",
       "region": "India",
       "language": "Python",
-      "stars": 119548,
-      "forks": 13348,
+      "stars": 119553,
+      "forks": 13349,
       "open_issues": 1,
       "velocity": 514.17,
       "radar_score": 92.3,
@@ -768,7 +824,9 @@
       ],
       "created_at": "2026-04-09",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 30,
@@ -779,10 +837,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "JavaScript",
-      "stars": 120852,
+      "stars": 120854,
       "forks": 12573,
       "open_issues": 120,
-      "velocity": 423.21,
+      "velocity": 423.2,
       "radar_score": 92.2,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -796,7 +854,9 @@
       ],
       "created_at": "2026-02-15",
       "pushed_at": "2026-11-24",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 31,
@@ -807,17 +867,19 @@
       "topic": "AI & LLMs",
       "region": "Europe",
       "language": "TypeScript",
-      "stars": 124421,
-      "forks": 16079,
+      "stars": 124425,
+      "forks": 16080,
       "open_issues": 319,
-      "velocity": 261.48,
+      "velocity": 261.49,
       "radar_score": 92.1,
       "tier": "Legendary",
       "license": "MIT",
       "topics": [],
       "created_at": "2025-08-09",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 32,
@@ -828,7 +890,7 @@
       "topic": "AI & LLMs",
       "region": "Europe",
       "language": "TypeScript",
-      "stars": 212361,
+      "stars": 212363,
       "forks": 61690,
       "open_issues": 1305,
       "velocity": 78.19,
@@ -845,7 +907,9 @@
       ],
       "created_at": "2019-06-22",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 33,
@@ -856,9 +920,9 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Go",
-      "stars": 188361,
+      "stars": 188363,
       "forks": 19250,
-      "open_issues": 4817,
+      "open_issues": 4818,
       "velocity": 150.62,
       "radar_score": 92.0,
       "tier": "Legendary",
@@ -873,7 +937,9 @@
       ],
       "created_at": "2023-06-26",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 34,
@@ -884,10 +950,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 109940,
+      "stars": 109941,
       "forks": 12400,
       "open_issues": 1493,
-      "velocity": 513.19,
+      "velocity": 513.18,
       "radar_score": 91.9,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -901,7 +967,9 @@
       ],
       "created_at": "2026-04-28",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 35,
@@ -912,7 +980,7 @@
       "topic": "Web & Full-Stack",
       "region": "Global",
       "language": "Multi",
-      "stars": 341232,
+      "stars": 341235,
       "forks": 15969,
       "open_issues": 0,
       "velocity": 81.28,
@@ -929,7 +997,9 @@
       ],
       "created_at": "2015-06-01",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 36,
@@ -940,7 +1010,7 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Python",
-      "stars": 201685,
+      "stars": 201687,
       "forks": 23600,
       "open_issues": 1580,
       "velocity": 467.13,
@@ -952,7 +1022,9 @@
       ],
       "created_at": "2025-09-22",
       "pushed_at": "2026-11-16",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 37,
@@ -963,7 +1035,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 115473,
+      "stars": 115477,
       "forks": 10393,
       "open_issues": 163,
       "velocity": 416.39,
@@ -980,7 +1052,9 @@
       ],
       "created_at": "2026-02-24",
       "pushed_at": "2026-11-24",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 38,
@@ -991,7 +1065,7 @@
       "topic": "AI & LLMs",
       "region": "Europe",
       "language": "JavaScript",
-      "stars": 122456,
+      "stars": 122459,
       "forks": 8255,
       "open_issues": 27,
       "velocity": 435.0,
@@ -1008,7 +1082,9 @@
       ],
       "created_at": "2026-02-19",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 39,
@@ -1019,8 +1095,8 @@
       "topic": "AI & LLMs",
       "region": "Europe",
       "language": "Go",
-      "stars": 123391,
-      "forks": 7220,
+      "stars": 123397,
+      "forks": 7221,
       "open_issues": 120,
       "velocity": 518.47,
       "radar_score": 91.6,
@@ -1036,7 +1112,9 @@
       ],
       "created_at": "2026-04-04",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 40,
@@ -1047,7 +1125,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Svelte",
-      "stars": 159711,
+      "stars": 159714,
       "forks": 23175,
       "open_issues": 237,
       "velocity": 139.06,
@@ -1064,7 +1142,9 @@
       ],
       "created_at": "2023-10-06",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 41,
@@ -1092,7 +1172,9 @@
       ],
       "created_at": "2016-06-06",
       "pushed_at": "2026-11-07",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 42,
@@ -1104,9 +1186,9 @@
       "region": "Global",
       "language": "MDX",
       "stars": 178742,
-      "forks": 22768,
-      "open_issues": 100,
-      "velocity": 122.95,
+      "forks": 22769,
+      "open_issues": 101,
+      "velocity": 122.94,
       "radar_score": 91.4,
       "tier": "Legendary",
       "license": "Other",
@@ -1120,7 +1202,9 @@
       ],
       "created_at": "2022-12-05",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 43,
@@ -1131,7 +1215,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 146074,
+      "stars": 146077,
       "forks": 23554,
       "open_issues": 96,
       "velocity": 147.21,
@@ -1148,7 +1232,9 @@
       ],
       "created_at": "2024-03-11",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 44,
@@ -1159,7 +1245,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 145998,
+      "stars": 145999,
       "forks": 21504,
       "open_issues": 12,
       "velocity": 154.79,
@@ -1174,7 +1260,9 @@
       ],
       "created_at": "2024-04-29",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 45,
@@ -1185,7 +1273,7 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 123979,
+      "stars": 123980,
       "forks": 23725,
       "open_issues": 167,
       "velocity": 177.05,
@@ -1201,7 +1289,9 @@
       ],
       "created_at": "2024-12-28",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 46,
@@ -1212,9 +1302,9 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 120293,
+      "stars": 120294,
       "forks": 10467,
-      "open_issues": 116,
+      "open_issues": 117,
       "velocity": 265.23,
       "radar_score": 91.4,
       "tier": "Legendary",
@@ -1229,7 +1319,9 @@
       ],
       "created_at": "2025-08-31",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 47,
@@ -1240,10 +1332,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Rust",
-      "stars": 118241,
+      "stars": 118247,
       "forks": 7078,
       "open_issues": 78,
-      "velocity": 313.36,
+      "velocity": 313.37,
       "radar_score": 91.4,
       "tier": "Legendary",
       "license": "Apache-2.0",
@@ -1256,7 +1348,9 @@
       ],
       "created_at": "2025-11-16",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 48,
@@ -1267,10 +1361,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 90838,
-      "forks": 14166,
+      "stars": 90840,
+      "forks": 14169,
       "open_issues": 968,
-      "velocity": 315.54,
+      "velocity": 315.53,
       "radar_score": 91.4,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -1284,7 +1378,9 @@
       ],
       "created_at": "2026-02-13",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 49,
@@ -1297,8 +1393,8 @@
       "language": "JavaScript",
       "stars": 85295,
       "forks": 15601,
-      "open_issues": 450,
-      "velocity": 358.92,
+      "open_issues": 451,
+      "velocity": 358.9,
       "radar_score": 91.4,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -1312,7 +1408,9 @@
       ],
       "created_at": "2026-04-04",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 50,
@@ -1323,8 +1421,8 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 162039,
-      "forks": 25572,
+      "stars": 162040,
+      "forks": 25573,
       "open_issues": 1329,
       "velocity": 122.19,
       "radar_score": 91.2,
@@ -1340,7 +1438,9 @@
       ],
       "created_at": "2023-04-12",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 51,
@@ -1354,7 +1454,7 @@
       "stars": 91281,
       "forks": 14191,
       "open_issues": 318,
-      "velocity": 282.01,
+      "velocity": 282.0,
       "radar_score": 91.1,
       "tier": "Rising Rocket",
       "license": "AGPL-3.0",
@@ -1368,7 +1468,9 @@
       ],
       "created_at": "2026-01-08",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 52,
@@ -1381,8 +1483,8 @@
       "language": "Rust",
       "stars": 81924,
       "forks": 14396,
-      "open_issues": 5921,
-      "velocity": 1392.24,
+      "open_issues": 5922,
+      "velocity": 1392.02,
       "radar_score": 91.1,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -1396,7 +1498,9 @@
       ],
       "created_at": "2026-09-30",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 53,
@@ -1410,7 +1514,7 @@
       "stars": 80936,
       "forks": 14517,
       "open_issues": 64,
-      "velocity": 317.85,
+      "velocity": 317.84,
       "radar_score": 91.1,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -1424,7 +1528,9 @@
       ],
       "created_at": "2026-03-18",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 54,
@@ -1435,7 +1541,7 @@
       "topic": "DevOps & Cloud",
       "region": "USA",
       "language": "C",
-      "stars": 256916,
+      "stars": 256919,
       "forks": 66777,
       "open_issues": 3,
       "velocity": 46.18,
@@ -1445,7 +1551,9 @@
       "topics": [],
       "created_at": "2011-09-04",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 55,
@@ -1458,7 +1566,7 @@
       "language": "JavaScript",
       "stars": 252856,
       "forks": 51899,
-      "open_issues": 1619,
+      "open_issues": 1620,
       "velocity": 51.23,
       "radar_score": 91.0,
       "tier": "Legendary",
@@ -1473,7 +1581,9 @@
       ],
       "created_at": "2013-05-24",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 56,
@@ -1484,7 +1594,7 @@
       "topic": "Python & Data",
       "region": "Global",
       "language": "Python",
-      "stars": 211281,
+      "stars": 211283,
       "forks": 18723,
       "open_issues": 2793,
       "velocity": 94.99,
@@ -1501,7 +1611,9 @@
       ],
       "created_at": "2020-10-26",
       "pushed_at": "2026-11-24",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 57,
@@ -1512,10 +1624,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "JavaScript",
-      "stars": 101098,
+      "stars": 101100,
       "forks": 6928,
       "open_issues": 359,
-      "velocity": 445.01,
+      "velocity": 445.0,
       "radar_score": 90.8,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -1529,7 +1641,9 @@
       ],
       "created_at": "2026-04-15",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 58,
@@ -1543,7 +1657,7 @@
       "stars": 94769,
       "forks": 8067,
       "open_issues": 383,
-      "velocity": 366.89,
+      "velocity": 366.87,
       "radar_score": 90.8,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -1557,7 +1671,9 @@
       ],
       "created_at": "2026-03-15",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 59,
@@ -1568,10 +1684,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 91731,
-      "forks": 8557,
+      "stars": 91740,
+      "forks": 8558,
       "open_issues": 327,
-      "velocity": 348.34,
+      "velocity": 348.37,
       "radar_score": 90.8,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -1585,7 +1701,9 @@
       ],
       "created_at": "2026-03-10",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 60,
@@ -1596,10 +1714,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 82500,
-      "forks": 14534,
-      "open_issues": 3819,
-      "velocity": 282.13,
+      "stars": 82505,
+      "forks": 14535,
+      "open_issues": 3822,
+      "velocity": 282.14,
       "radar_score": 90.8,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -1613,7 +1731,9 @@
       ],
       "created_at": "2026-02-08",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 61,
@@ -1624,7 +1744,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 161226,
+      "stars": 161227,
       "forks": 11597,
       "open_issues": 565,
       "velocity": 146.22,
@@ -1641,7 +1761,9 @@
       ],
       "created_at": "2023-11-21",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 62,
@@ -1669,7 +1791,9 @@
       ],
       "created_at": "2024-11-13",
       "pushed_at": "2026-11-07",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 63,
@@ -1680,7 +1804,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "C++",
-      "stars": 201740,
+      "stars": 201741,
       "forks": 77324,
       "open_issues": 3395,
       "velocity": 49.94,
@@ -1697,7 +1821,9 @@
       ],
       "created_at": "2015-11-07",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 64,
@@ -1711,7 +1837,7 @@
       "stars": 105390,
       "forks": 13681,
       "open_issues": 657,
-      "velocity": 195.45,
+      "velocity": 195.44,
       "radar_score": 90.4,
       "tier": "Legendary",
       "license": "MIT",
@@ -1725,7 +1851,9 @@
       ],
       "created_at": "2025-06-07",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 65,
@@ -1753,7 +1881,9 @@
       ],
       "created_at": "2022-10-17",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 66,
@@ -1764,7 +1894,7 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Python",
-      "stars": 122264,
+      "stars": 122265,
       "forks": 13683,
       "open_issues": 599,
       "velocity": 161.35,
@@ -1781,7 +1911,9 @@
       ],
       "created_at": "2024-10-31",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 67,
@@ -1793,7 +1925,7 @@
       "region": "Global",
       "language": "Python",
       "stars": 148977,
-      "forks": 17760,
+      "forks": 17761,
       "open_issues": 5660,
       "velocity": 105.56,
       "radar_score": 90.0,
@@ -1809,7 +1941,9 @@
       ],
       "created_at": "2023-01-17",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 68,
@@ -1823,7 +1957,7 @@
       "stars": 88071,
       "forks": 5670,
       "open_issues": 1749,
-      "velocity": 284.37,
+      "velocity": 284.36,
       "radar_score": 89.8,
       "tier": "Rising Rocket",
       "license": "Apache-2.0",
@@ -1837,7 +1971,9 @@
       ],
       "created_at": "2026-01-22",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 69,
@@ -1848,9 +1984,9 @@
       "topic": "Web & Full-Stack",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 195723,
+      "stars": 195724,
       "forks": 44033,
-      "open_issues": 21898,
+      "open_issues": 21899,
       "velocity": 47.7,
       "radar_score": 89.7,
       "tier": "Legendary",
@@ -1864,7 +2000,9 @@
       ],
       "created_at": "2015-09-03",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 70,
@@ -1892,7 +2030,9 @@
       ],
       "created_at": "2023-02-08",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 71,
@@ -1903,9 +2043,9 @@
       "topic": "AI & LLMs",
       "region": "Europe",
       "language": "Python",
-      "stars": 169325,
+      "stars": 169326,
       "forks": 35331,
-      "open_issues": 1197,
+      "open_issues": 1198,
       "velocity": 57.36,
       "radar_score": 89.5,
       "tier": "Legendary",
@@ -1920,7 +2060,9 @@
       ],
       "created_at": "2018-10-29",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 72,
@@ -1948,7 +2090,9 @@
       ],
       "created_at": "2026-01-07",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 73,
@@ -1959,10 +2103,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "JavaScript",
-      "stars": 89523,
-      "forks": 2534,
+      "stars": 89527,
+      "forks": 2535,
       "open_issues": 88,
-      "velocity": 1382.97,
+      "velocity": 1382.83,
       "radar_score": 89.1,
       "tier": "Rising Rocket",
       "license": "Other",
@@ -1976,7 +2120,9 @@
       ],
       "created_at": "2026-09-24",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 74,
@@ -1987,17 +2133,19 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 96027,
+      "stars": 96028,
       "forks": 2054,
       "open_issues": 1632,
-      "velocity": 531.05,
+      "velocity": 531.03,
       "radar_score": 89.0,
       "tier": "Rising Rocket",
       "license": "AGPL-3.0",
       "topics": [],
       "created_at": "2026-05-31",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 75,
@@ -2025,7 +2173,9 @@
       ],
       "created_at": "2022-11-04",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 76,
@@ -2036,8 +2186,8 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 78994,
-      "forks": 5270,
+      "stars": 78995,
+      "forks": 5271,
       "open_issues": 268,
       "velocity": 251.97,
       "radar_score": 88.9,
@@ -2046,7 +2196,9 @@
       "topics": [],
       "created_at": "2026-01-18",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 77,
@@ -2057,10 +2209,10 @@
       "topic": "Learning & Interviews",
       "region": "Europe",
       "language": "Multi",
-      "stars": 544119,
+      "stars": 544126,
       "forks": 38719,
       "open_issues": 103,
-      "velocity": 120.3,
+      "velocity": 120.31,
       "radar_score": 88.8,
       "tier": "Legendary",
       "license": "CC0-1.0",
@@ -2073,7 +2225,9 @@
       ],
       "created_at": "2014-07-11",
       "pushed_at": "2026-09-02",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 78,
@@ -2086,7 +2240,7 @@
       "language": "Python",
       "stars": 85891,
       "forks": 12132,
-      "open_issues": 977,
+      "open_issues": 978,
       "velocity": 150.61,
       "radar_score": 88.7,
       "tier": "Legendary",
@@ -2101,7 +2255,9 @@
       ],
       "created_at": "2025-05-07",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 79,
@@ -2112,7 +2268,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 129307,
+      "stars": 129309,
       "forks": 11416,
       "open_issues": 1753,
       "velocity": 90.81,
@@ -2129,7 +2285,9 @@
       ],
       "created_at": "2023-01-04",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 80,
@@ -2157,7 +2315,9 @@
       ],
       "created_at": "2023-07-23",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 81,
@@ -2168,7 +2328,7 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 78076,
+      "stars": 78078,
       "forks": 8942,
       "open_issues": 660,
       "velocity": 162.82,
@@ -2185,7 +2345,9 @@
       ],
       "created_at": "2025-08-05",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 82,
@@ -2213,7 +2375,9 @@
       ],
       "created_at": "2016-07-16",
       "pushed_at": "2026-11-13",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 83,
@@ -2224,7 +2388,7 @@
       "topic": "Python & Data",
       "region": "APAC",
       "language": "Python",
-      "stars": 191716,
+      "stars": 191717,
       "forks": 13415,
       "open_issues": 1554,
       "velocity": 49.67,
@@ -2239,7 +2403,9 @@
       ],
       "created_at": "2016-05-04",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 84,
@@ -2250,9 +2416,9 @@
       "topic": "Systems & Rust",
       "region": "APAC",
       "language": "Rust",
-      "stars": 131893,
-      "forks": 21360,
-      "open_issues": 242,
+      "stars": 131895,
+      "forks": 21361,
+      "open_issues": 243,
       "velocity": 58.57,
       "radar_score": 88.0,
       "tier": "Legendary",
@@ -2267,7 +2433,9 @@
       ],
       "created_at": "2020-09-28",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 85,
@@ -2278,10 +2446,10 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 83947,
+      "stars": 83952,
       "forks": 11450,
       "open_issues": 358,
-      "velocity": 344.37,
+      "velocity": 344.38,
       "radar_score": 87.9,
       "tier": "Rising Rocket",
       "license": "AGPL-3.0",
@@ -2295,7 +2463,9 @@
       ],
       "created_at": "2026-03-29",
       "pushed_at": "2026-11-16",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 86,
@@ -2306,7 +2476,7 @@
       "topic": "Python & Data",
       "region": "USA",
       "language": "Python",
-      "stars": 379548,
+      "stars": 379549,
       "forks": 59404,
       "open_issues": 647,
       "velocity": 106.56,
@@ -2323,7 +2493,9 @@
       ],
       "created_at": "2017-02-26",
       "pushed_at": "2026-09-15",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 87,
@@ -2334,7 +2506,7 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Python",
-      "stars": 97740,
+      "stars": 97741,
       "forks": 25408,
       "open_issues": 11265,
       "velocity": 70.42,
@@ -2351,7 +2523,9 @@
       ],
       "created_at": "2023-02-09",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 88,
@@ -2379,7 +2553,9 @@
       ],
       "created_at": "2024-03-13",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 89,
@@ -2390,7 +2566,7 @@
       "topic": "Web & Full-Stack",
       "region": "USA",
       "language": "JavaScript",
-      "stars": 143749,
+      "stars": 143750,
       "forks": 32656,
       "open_issues": 4150,
       "velocity": 38.79,
@@ -2407,7 +2583,9 @@
       ],
       "created_at": "2016-10-05",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 90,
@@ -2435,7 +2613,9 @@
       ],
       "created_at": "2020-01-02",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 91,
@@ -2446,7 +2626,7 @@
       "topic": "Open Source Tools",
       "region": "Global",
       "language": "Batchfile",
-      "stars": 201200,
+      "stars": 201204,
       "forks": 18986,
       "open_issues": 13,
       "velocity": 80.11,
@@ -2463,7 +2643,9 @@
       ],
       "created_at": "2020-01-12",
       "pushed_at": "2026-11-11",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 92,
@@ -2474,7 +2656,7 @@
       "topic": "AI & LLMs",
       "region": "APAC",
       "language": "Python",
-      "stars": 88075,
+      "stars": 88076,
       "forks": 9194,
       "open_issues": 362,
       "velocity": 94.4,
@@ -2491,7 +2673,9 @@
       ],
       "created_at": "2024-05-09",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 93,
@@ -2502,10 +2686,10 @@
       "topic": "Web & Full-Stack",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 120306,
+      "stars": 120308,
       "forks": 7713,
-      "open_issues": 690,
-      "velocity": 68.4,
+      "open_issues": 691,
+      "velocity": 68.41,
       "radar_score": 86.8,
       "tier": "Legendary",
       "license": "AGPL-3.0",
@@ -2519,7 +2703,9 @@
       ],
       "created_at": "2022-02-03",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 94,
@@ -2530,9 +2716,9 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "TypeScript",
-      "stars": 144834,
+      "stars": 144835,
       "forks": 8644,
-      "open_issues": 21,
+      "open_issues": 22,
       "velocity": 49.34,
       "radar_score": 86.6,
       "tier": "Legendary",
@@ -2546,7 +2732,9 @@
       ],
       "created_at": "2018-11-14",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 95,
@@ -2572,7 +2760,9 @@
       ],
       "created_at": "2025-09-07",
       "pushed_at": "2026-11-13",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 96,
@@ -2598,7 +2788,9 @@
       ],
       "created_at": "2014-05-04",
       "pushed_at": "2026-11-09",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 97,
@@ -2609,8 +2801,8 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "TypeScript",
-      "stars": 115509,
-      "forks": 15112,
+      "stars": 115510,
+      "forks": 15113,
       "open_issues": 1358,
       "velocity": 44.36,
       "radar_score": 86.2,
@@ -2626,7 +2818,9 @@
       ],
       "created_at": "2019-10-12",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 98,
@@ -2637,7 +2831,7 @@
       "topic": "AI & LLMs",
       "region": "APAC",
       "language": "Python",
-      "stars": 81012,
+      "stars": 81013,
       "forks": 12919,
       "open_issues": 76,
       "velocity": 156.77,
@@ -2654,7 +2848,9 @@
       ],
       "created_at": "2025-06-29",
       "pushed_at": "2026-11-15",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 99,
@@ -2665,10 +2861,10 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "Multi",
-      "stars": 129501,
-      "forks": 14262,
+      "stars": 129503,
+      "forks": 14263,
       "open_issues": 304,
-      "velocity": 535.75,
+      "velocity": 535.74,
       "radar_score": 85.6,
       "tier": "Rising Rocket",
       "license": "MIT",
@@ -2682,7 +2878,9 @@
       ],
       "created_at": "2026-03-31",
       "pushed_at": "2026-10-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 100,
@@ -2708,7 +2906,9 @@
       ],
       "created_at": "2023-10-02",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 101,
@@ -2736,7 +2936,9 @@
       ],
       "created_at": "2025-09-27",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 102,
@@ -2747,7 +2949,7 @@
       "topic": "Systems & Rust",
       "region": "Global",
       "language": "Rust",
-      "stars": 95884,
+      "stars": 95887,
       "forks": 11898,
       "open_issues": 3047,
       "velocity": 45.5,
@@ -2762,7 +2964,9 @@
       ],
       "created_at": "2021-02-20",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 103,
@@ -2790,7 +2994,9 @@
       ],
       "created_at": "2018-12-08",
       "pushed_at": "2026-11-24",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 104,
@@ -2801,7 +3007,7 @@
       "topic": "Web & Full-Stack",
       "region": "USA",
       "language": "Rust",
-      "stars": 96982,
+      "stars": 96984,
       "forks": 5229,
       "open_issues": 5562,
       "velocity": 47.21,
@@ -2818,7 +3024,9 @@
       ],
       "created_at": "2021-04-14",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 105,
@@ -2829,7 +3037,7 @@
       "topic": "Web & Full-Stack",
       "region": "Global",
       "language": "Rust",
-      "stars": 113212,
+      "stars": 113213,
       "forks": 4238,
       "open_issues": 1477,
       "velocity": 42.01,
@@ -2846,7 +3054,9 @@
       ],
       "created_at": "2019-07-13",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 106,
@@ -2857,9 +3067,9 @@
       "topic": "Systems & Rust",
       "region": "Global",
       "language": "Rust",
-      "stars": 122450,
+      "stars": 122451,
       "forks": 16590,
-      "open_issues": 12624,
+      "open_issues": 12625,
       "velocity": 20.38,
       "radar_score": 84.2,
       "tier": "Legendary",
@@ -2871,7 +3081,9 @@
       ],
       "created_at": "2010-06-16",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 107,
@@ -2882,9 +3094,9 @@
       "topic": "Web & Full-Stack",
       "region": "USA",
       "language": "Rust",
-      "stars": 108950,
+      "stars": 108951,
       "forks": 6665,
-      "open_issues": 1766,
+      "open_issues": 1767,
       "velocity": 34.93,
       "radar_score": 84.2,
       "tier": "Legendary",
@@ -2897,7 +3109,9 @@
       ],
       "created_at": "2018-05-15",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 108,
@@ -2908,7 +3122,7 @@
       "topic": "Web & Full-Stack",
       "region": "Global",
       "language": "Rust",
-      "stars": 69779,
+      "stars": 69781,
       "forks": 3341,
       "open_issues": 665,
       "velocity": 76.51,
@@ -2921,7 +3135,9 @@
       ],
       "created_at": "2024-05-30",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 109,
@@ -2949,7 +3165,9 @@
       ],
       "created_at": "2023-07-14",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 110,
@@ -2977,7 +3195,9 @@
       ],
       "created_at": "2022-10-14",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 111,
@@ -2988,7 +3208,7 @@
       "topic": "Systems & Rust",
       "region": "Global",
       "language": "Multi",
-      "stars": 85012,
+      "stars": 85013,
       "forks": 11673,
       "open_issues": 4,
       "velocity": 23.04,
@@ -3005,7 +3225,9 @@
       ],
       "created_at": "2016-10-21",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 112,
@@ -3033,7 +3255,9 @@
       ],
       "created_at": "2019-08-21",
       "pushed_at": "2026-11-27",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 113,
@@ -3044,17 +3268,19 @@
       "topic": "AI & LLMs",
       "region": "USA",
       "language": "JavaScript",
-      "stars": 79395,
+      "stars": 79398,
       "forks": 5387,
       "open_issues": 144,
-      "velocity": 487.62,
+      "velocity": 487.61,
       "radar_score": 82.7,
       "tier": "Rising Rocket",
       "license": "MIT",
       "topics": [],
       "created_at": "2026-06-18",
       "pushed_at": "2026-09-14",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 114,
@@ -3082,7 +3308,9 @@
       ],
       "created_at": "2021-07-08",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 115,
@@ -3093,7 +3321,7 @@
       "topic": "Python & Data",
       "region": "Global",
       "language": "Python",
-      "stars": 141676,
+      "stars": 141677,
       "forks": 10678,
       "open_issues": 4114,
       "velocity": 24.13,
@@ -3103,7 +3331,9 @@
       "topics": [],
       "created_at": "2010-10-31",
       "pushed_at": "2026-11-06",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 116,
@@ -3129,7 +3359,9 @@
       ],
       "created_at": "2021-01-19",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 117,
@@ -3140,7 +3372,7 @@
       "topic": "Web & Full-Stack",
       "region": "Global",
       "language": "Go",
-      "stars": 79656,
+      "stars": 79657,
       "forks": 5353,
       "open_issues": 312,
       "velocity": 18.37,
@@ -3157,7 +3389,9 @@
       ],
       "created_at": "2015-01-13",
       "pushed_at": "2026-11-24",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 118,
@@ -3171,7 +3405,7 @@
       "stars": 209468,
       "forks": 4708,
       "open_issues": 40,
-      "velocity": 229.72,
+      "velocity": 229.71,
       "radar_score": 80.8,
       "tier": "Legendary",
       "license": "AGPL-3.0",
@@ -3185,7 +3419,9 @@
       ],
       "created_at": "2024-05-30",
       "pushed_at": "2026-08-12",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 119,
@@ -3196,7 +3432,7 @@
       "topic": "DevOps & Cloud",
       "region": "Europe",
       "language": "Rust",
-      "stars": 71743,
+      "stars": 71745,
       "forks": 3571,
       "open_issues": 71,
       "velocity": 22.38,
@@ -3213,7 +3449,9 @@
       ],
       "created_at": "2018-02-17",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 120,
@@ -3224,17 +3462,19 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Multi",
-      "stars": 236390,
+      "stars": 236396,
       "forks": 23449,
       "open_issues": 139,
-      "velocity": 774.42,
+      "velocity": 774.41,
       "radar_score": 80.3,
       "tier": "Rising Rocket",
       "license": "Other",
       "topics": [],
       "created_at": "2026-01-27",
       "pushed_at": "2026-04-20",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 121,
@@ -3245,7 +3485,7 @@
       "topic": "Python & Data",
       "region": "Global",
       "language": "Python",
-      "stars": 83009,
+      "stars": 83010,
       "forks": 17626,
       "open_issues": 41,
       "velocity": 22.48,
@@ -3262,7 +3502,9 @@
       ],
       "created_at": "2016-10-18",
       "pushed_at": "2026-10-30",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 122,
@@ -3273,7 +3515,7 @@
       "topic": "Systems & Rust",
       "region": "Global",
       "language": "Rust",
-      "stars": 70408,
+      "stars": 70409,
       "forks": 3470,
       "open_issues": 82,
       "velocity": 17.99,
@@ -3290,7 +3532,9 @@
       ],
       "created_at": "2016-03-11",
       "pushed_at": "2026-11-24",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 123,
@@ -3303,7 +3547,7 @@
       "language": "Go",
       "stars": 39668,
       "forks": 3729,
-      "open_issues": 21,
+      "open_issues": 20,
       "velocity": 30.62,
       "radar_score": 79.6,
       "tier": "Top Pick",
@@ -3318,7 +3562,9 @@
       ],
       "created_at": "2023-05-12",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 124,
@@ -3329,8 +3575,8 @@
       "topic": "Systems & Rust",
       "region": "Europe",
       "language": "Rust",
-      "stars": 61519,
-      "forks": 2310,
+      "stars": 61520,
+      "forks": 2311,
       "open_issues": 563,
       "velocity": 19.57,
       "radar_score": 79.0,
@@ -3346,7 +3592,9 @@
       ],
       "created_at": "2018-04-21",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 125,
@@ -3357,7 +3605,7 @@
       "topic": "AI & LLMs",
       "region": "India",
       "language": "HTML",
-      "stars": 41317,
+      "stars": 41318,
       "forks": 5525,
       "open_issues": 984,
       "velocity": 19.97,
@@ -3374,7 +3622,9 @@
       ],
       "created_at": "2021-03-30",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 126,
@@ -3402,7 +3652,9 @@
       ],
       "created_at": "2022-07-31",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 127,
@@ -3429,7 +3681,9 @@
       ],
       "created_at": "2023-06-25",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 128,
@@ -3440,7 +3694,7 @@
       "topic": "Cybersecurity",
       "region": "India",
       "language": "Multi",
-      "stars": 126795,
+      "stars": 126796,
       "forks": 11077,
       "open_issues": 52,
       "velocity": 32.56,
@@ -3457,7 +3711,9 @@
       ],
       "created_at": "2016-03-30",
       "pushed_at": "2026-10-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 129,
@@ -3483,7 +3739,9 @@
       ],
       "created_at": "2015-09-15",
       "pushed_at": "2026-11-10",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 130,
@@ -3511,7 +3769,9 @@
       ],
       "created_at": "2015-04-11",
       "pushed_at": "2026-11-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 131,
@@ -3539,7 +3799,9 @@
       ],
       "created_at": "2026-02-25",
       "pushed_at": "2026-08-31",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 132,
@@ -3553,14 +3815,16 @@
       "stars": 277256,
       "forks": 20612,
       "open_issues": 16682,
-      "velocity": 98.88,
+      "velocity": 98.87,
       "radar_score": 77.1,
       "tier": "Legendary",
       "license": "Other",
       "topics": [],
       "created_at": "2019-03-26",
       "pushed_at": "2025-08-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 133,
@@ -3573,7 +3837,7 @@
       "language": "Python",
       "stars": 41696,
       "forks": 13658,
-      "open_issues": 1774,
+      "open_issues": 1772,
       "velocity": 7.38,
       "radar_score": 77.1,
       "tier": "Top Pick",
@@ -3588,7 +3852,9 @@
       ],
       "created_at": "2011-06-08",
       "pushed_at": "2026-11-28",
-      "community_pick": true
+      "community_pick": true,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 134,
@@ -3599,17 +3865,19 @@
       "topic": "AI & LLMs",
       "region": "Global",
       "language": "Python",
-      "stars": 100730,
+      "stars": 100731,
       "forks": 13815,
       "open_issues": 192,
-      "velocity": 377.98,
+      "velocity": 377.97,
       "radar_score": 76.8,
       "tier": "Rising Rocket",
       "license": "Other",
       "topics": [],
       "created_at": "2026-03-06",
       "pushed_at": "2026-03-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 135,
@@ -3637,7 +3905,9 @@
       ],
       "created_at": "2020-04-03",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 136,
@@ -3648,7 +3918,7 @@
       "topic": "DevOps & Cloud",
       "region": "Global",
       "language": "Rust",
-      "stars": 66340,
+      "stars": 66341,
       "forks": 3714,
       "open_issues": 346,
       "velocity": 16.85,
@@ -3665,7 +3935,9 @@
       ],
       "created_at": "2016-02-18",
       "pushed_at": "2026-11-18",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 137,
@@ -3693,7 +3965,9 @@
       ],
       "created_at": "2018-12-21",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 138,
@@ -3721,7 +3995,9 @@
       ],
       "created_at": "2026-02-24",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 139,
@@ -3742,7 +4018,9 @@
       "topics": [],
       "created_at": "2026-03-30",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 140,
@@ -3770,7 +4048,9 @@
       ],
       "created_at": "2010-02-16",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 141,
@@ -3798,7 +4078,9 @@
       ],
       "created_at": "2022-08-22",
       "pushed_at": "2026-03-02",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 142,
@@ -3810,7 +4092,7 @@
       "region": "Europe",
       "language": "Multi",
       "stars": 261995,
-      "forks": 15004,
+      "forks": 15005,
       "open_issues": 189,
       "velocity": 85.06,
       "radar_score": 76.0,
@@ -3826,7 +4108,9 @@
       ],
       "created_at": "2018-06-23",
       "pushed_at": "2024-11-19",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 143,
@@ -3854,7 +4138,9 @@
       ],
       "created_at": "2015-06-23",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 144,
@@ -3882,7 +4168,9 @@
       ],
       "created_at": "2016-07-05",
       "pushed_at": "2026-08-07",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 145,
@@ -3910,7 +4198,9 @@
       ],
       "created_at": "2019-04-11",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 146,
@@ -3936,7 +4226,9 @@
       ],
       "created_at": "2013-07-29",
       "pushed_at": "2024-10-10",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 147,
@@ -3964,7 +4256,9 @@
       ],
       "created_at": "2012-04-12",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 148,
@@ -3992,7 +4286,9 @@
       ],
       "created_at": "2023-05-16",
       "pushed_at": "2026-07-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 149,
@@ -4004,7 +4300,7 @@
       "region": "USA",
       "language": "Multi",
       "stars": 85308,
-      "forks": 9908,
+      "forks": 9909,
       "open_issues": 92,
       "velocity": 67.73,
       "radar_score": 71.0,
@@ -4019,7 +4315,9 @@
       ],
       "created_at": "2023-06-17",
       "pushed_at": "2026-02-05",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 150,
@@ -4047,7 +4345,9 @@
       ],
       "created_at": "2020-07-03",
       "pushed_at": "2026-11-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 151,
@@ -4075,7 +4375,9 @@
       ],
       "created_at": "2020-10-22",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 152,
@@ -4102,7 +4404,9 @@
       ],
       "created_at": "2019-06-27",
       "pushed_at": "2026-11-22",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 153,
@@ -4130,7 +4434,9 @@
       ],
       "created_at": "2021-04-01",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 154,
@@ -4151,7 +4457,9 @@
       "topics": [],
       "created_at": "2015-09-01",
       "pushed_at": "2026-11-25",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 155,
@@ -4179,7 +4487,9 @@
       ],
       "created_at": "2018-03-31",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 156,
@@ -4192,7 +4502,7 @@
       "language": "Python",
       "stars": 14958,
       "forks": 1071,
-      "open_issues": 405,
+      "open_issues": 406,
       "velocity": 4.67,
       "radar_score": 68.8,
       "tier": "Hidden Gem",
@@ -4206,7 +4516,9 @@
       ],
       "created_at": "2018-02-23",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 157,
@@ -4230,7 +4542,9 @@
       ],
       "created_at": "2012-04-26",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 158,
@@ -4258,7 +4572,9 @@
       ],
       "created_at": "2015-12-18",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 159,
@@ -4286,7 +4602,9 @@
       ],
       "created_at": "2015-04-22",
       "pushed_at": "2026-11-18",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 160,
@@ -4307,7 +4625,9 @@
       "topics": [],
       "created_at": "2011-05-02",
       "pushed_at": "2026-11-28",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 161,
@@ -4335,7 +4655,9 @@
       ],
       "created_at": "2016-12-25",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 162,
@@ -4363,7 +4685,9 @@
       ],
       "created_at": "2010-11-18",
       "pushed_at": "2026-11-26",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 163,
@@ -4391,7 +4715,9 @@
       ],
       "created_at": "2017-06-13",
       "pushed_at": "2026-11-27",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 164,
@@ -4419,7 +4745,9 @@
       ],
       "created_at": "2019-02-09",
       "pushed_at": "2026-09-07",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 165,
@@ -4446,7 +4774,9 @@
       ],
       "created_at": "2023-03-28",
       "pushed_at": "2026-11-11",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 166,
@@ -4472,7 +4802,9 @@
       ],
       "created_at": "2012-08-29",
       "pushed_at": "2026-11-23",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 167,
@@ -4493,7 +4825,9 @@
       "topics": [],
       "created_at": "2013-09-23",
       "pushed_at": "2026-11-04",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 168,
@@ -4521,7 +4855,9 @@
       ],
       "created_at": "2014-03-11",
       "pushed_at": "2026-11-20",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 169,
@@ -4549,7 +4885,9 @@
       ],
       "created_at": "2014-03-27",
       "pushed_at": "2026-11-20",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 170,
@@ -4574,7 +4912,9 @@
       ],
       "created_at": "2013-03-10",
       "pushed_at": "2026-11-03",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 171,
@@ -4602,7 +4942,9 @@
       ],
       "created_at": "2013-09-27",
       "pushed_at": "2026-11-12",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 172,
@@ -4614,7 +4956,7 @@
       "region": "APAC",
       "language": "Java",
       "stars": 14882,
-      "forks": 3347,
+      "forks": 3346,
       "open_issues": 39,
       "velocity": 4.55,
       "radar_score": 63.2,
@@ -4630,7 +4972,9 @@
       ],
       "created_at": "2017-12-12",
       "pushed_at": "2026-10-08",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     },
     {
       "rank": 173,
@@ -4641,7 +4985,7 @@
       "topic": "Systems & Rust",
       "region": "USA",
       "language": "C++",
-      "stars": 14911,
+      "stars": 14912,
       "forks": 3125,
       "open_issues": 444,
       "velocity": 2.61,
@@ -4658,7 +5002,9 @@
       ],
       "created_at": "2011-04-12",
       "pushed_at": "2026-10-09",
-      "community_pick": false
+      "community_pick": false,
+      "rank_delta": 0,
+      "is_new_entry": false
     }
   ]
 }
