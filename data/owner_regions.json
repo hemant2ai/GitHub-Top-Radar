@@ -127,6 +127,7 @@
   "public-apis": "Global",
   "puerkitobio": "Global",
   "pyodide": "Global",
+  "pytest-dev": "Global",
   "qgis": "Global",
   "radarr": "Global",
   "rasbt": "Global",
