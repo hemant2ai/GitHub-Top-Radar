@@ -391,6 +391,7 @@
       <button type="button" class="tab-btn active" data-tab="leaderboard">📊 Leaderboards</button>
       <button type="button" class="tab-btn" data-tab="hof">🏆 Hall of Fame (Regions &amp; Topics)</button>
       <button type="button" class="tab-btn" data-tab="battle">⚔️ Repo Battle (Compare Any Repo)</button>
+      <button type="button" class="tab-btn" data-tab="creator">🎬 Creator Breakout (&lt;2.5k★)</button>
     </nav>
 
     <section id="leaderboard-panel">
@@ -495,6 +496,37 @@
         </div>
       </div>
       <div class="battle-grid" id="battle-cards"></div>
+    </section>
+
+    <section id="creator-panel" hidden>
+      <p class="subtitle">Pre-viral, high-velocity GitHub repositories (&lt;2,500 stars) ranked by <strong>Creator Breakout Score</strong> (stars/day + fork ratio + recency) with one-click <strong>30s Reel / Short scripts</strong>.</p>
+      <div class="custom-battle-bar" style="margin-bottom: 14px;">
+        <select id="creator-max-stars" aria-label="Max stars">
+          <option value="2500">Under 2,500 ★ (Default)</option>
+          <option value="1000">Under 1,000 ★ (Ultra-Early)</option>
+          <option value="5000">Under 5,000 ★</option>
+          <option value="15000">Under 15,000 ★</option>
+        </select>
+        <select id="creator-topic" aria-label="Creator topic">
+          <option value="all">All Topics</option>
+          <option value="AI &amp; LLMs">AI &amp; LLMs</option>
+          <option value="Systems &amp; Rust">Systems &amp; Rust</option>
+          <option value="Python &amp; Data">Python &amp; Data</option>
+          <option value="DevOps &amp; Cloud">DevOps &amp; Cloud</option>
+          <option value="Web &amp; Full-Stack">Web &amp; Full-Stack</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-primary" id="copy-top5-btn">📋 Copy Top 5 Listicle</button>
+      </div>
+      <div id="creator-script-box" class="spotlight-card" hidden>
+        <div style="width:100%;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong>🎬 Ready-to-Film 30s Reel / Short Script</strong>
+            <button type="button" class="btn btn-sm" id="creator-script-copy">Copy Script</button>
+          </div>
+          <textarea id="creator-script-text" rows="5" style="width:100%;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:inherit;"></textarea>
+        </div>
+      </div>
+      <div id="creator-grid" class="hof-grid"></div>
     </section>
   </div>
 
@@ -674,7 +706,7 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("saved") === "1") savedOnly = true;
       const tab = params.get("tab");
-      if (tab === "battle" || tab === "hof") switchTab(tab, false);
+      if (tab === "battle" || tab === "hof" || tab === "creator") switchTab(tab, false);
       const map = { q: "search", topic: "topic-filter", region: "region-filter", tier: "tier-filter", lang: "lang-filter", sort: "sort-by" };
       for (const [k, id] of Object.entries(map)) {
         const val = params.get(k);
@@ -727,8 +759,10 @@
       document.getElementById("leaderboard-panel").hidden = tab !== "leaderboard";
       document.getElementById("hof-panel").hidden = tab !== "hof";
       document.getElementById("battle-panel").hidden = tab !== "battle";
+      document.getElementById("creator-panel").hidden = tab !== "creator";
       if (tab === "hof") renderHallOfFame();
       if (tab === "battle") renderBattle();
+      if (tab === "creator") renderCreatorBreakout();
       if (updateUrl) syncUrl();
     }
 
@@ -1052,6 +1086,55 @@
       });
     }
 
+    function getCreatorList() {
+      const maxStars = Number(document.getElementById("creator-max-stars").value || 2500);
+      const topic = document.getElementById("creator-topic").value;
+      return allRepos
+        .filter(r => r.stars <= maxStars && (topic === "all" || r.topic === topic))
+        .map(r => ({
+          ...r,
+          cscore: r.creator_score != null ? r.creator_score : Math.round(Math.min(100, (r.velocity || 0) * 1.5 + 30) * 10) / 10
+        }))
+        .sort((a, b) => (b.cscore - a.cscore) || (b.velocity - a.velocity));
+    }
+
+    function buildReelScript(r) {
+      return `HOOK (0-3s): Stop scrolling — ${r.full_name} only has ${fmtNum(r.stars)} stars right now and is growing at ${r.velocity}/day.\n\nBODY (3-22s): Built in ${r.language} (${r.topic}), it solves: ${r.description || "a major developer bottleneck"}.\n\nCTA (22-30s): Comment "REPO" or grab ${r.url} — star it before it hits 10k.`;
+    }
+
+    function renderCreatorBreakout() {
+      const grid = document.getElementById("creator-grid");
+      const list = getCreatorList().slice(0, 24);
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = '<div class="hof-card">No repositories under this star cap yet. Run sync_radar.py or raise the star filter.</div>';
+        return;
+      }
+      list.forEach(r => {
+        const card = document.createElement("div");
+        card.className = "hof-card";
+        card.innerHTML = `
+          <div>
+            <div class="hof-card-head">
+              <strong>${r.full_name}</strong>
+              <span class="badge badge-rocket">⚡ ${r.cscore}</span>
+            </div>
+            <div class="sub-text" style="margin-top:6px;">★ ${fmtNum(r.stars)} &bull; +${r.velocity}/day &bull; ${r.language} &bull; ${r.topic}</div>
+            <p class="sub-text" style="color:var(--text);margin:8px 0;">${r.description || "No description provided."}</p>
+          </div>
+          <div class="flex-badges">
+            <button type="button" class="btn btn-sm btn-primary" data-script-repo="${r.full_name}">🎬 30s Reel Script</button>
+            <a class="btn btn-sm" href="${r.url}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        `;
+        card.querySelector("[data-script-repo]").addEventListener("click", () => {
+          document.getElementById("creator-script-box").hidden = false;
+          document.getElementById("creator-script-text").value = buildReelScript(r);
+        });
+        grid.appendChild(card);
+      });
+    }
+
     async function init() {
       try {
         await loadData();
@@ -1127,6 +1210,19 @@
       document.getElementById("reset-btn").addEventListener("click", () => { resetFilters(); renderLeaderboard(); });
       document.getElementById("battle-a").addEventListener("change", renderBattle);
       document.getElementById("battle-b").addEventListener("change", renderBattle);
+      document.getElementById("creator-max-stars").addEventListener("change", renderCreatorBreakout);
+      document.getElementById("creator-topic").addEventListener("change", renderCreatorBreakout);
+      document.getElementById("creator-script-copy").addEventListener("click", () => {
+        navigator.clipboard?.writeText(document.getElementById("creator-script-text").value);
+        document.getElementById("creator-script-copy").textContent = "Copied!";
+        setTimeout(() => { document.getElementById("creator-script-copy").textContent = "Copy Script"; }, 1500);
+      });
+      document.getElementById("copy-top5-btn").addEventListener("click", () => {
+        const top5 = getCreatorList().slice(0, 5).map((r, i) => `${i + 1}. ${r.full_name} (★ ${fmtNum(r.stars)}, +${r.velocity}/day) — ${r.description}`).join("\n");
+        navigator.clipboard?.writeText("🔥 5 Breakout GitHub Repos Before They Blow Up:\n\n" + top5);
+        document.getElementById("copy-top5-btn").textContent = "Copied Top 5!";
+        setTimeout(() => { document.getElementById("copy-top5-btn").textContent = "📋 Copy Top 5 Listicle"; }, 1800);
+      });
       document.getElementById("copy-link-btn").addEventListener("click", async () => {
         const btn = document.getElementById("copy-link-btn");
         try {

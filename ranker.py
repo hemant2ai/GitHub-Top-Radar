@@ -71,6 +71,35 @@ def compute_radar_score(
     return total, velocity
 
 
+def compute_creator_score(
+    *,
+    stars: int,
+    forks: int,
+    created_at: str | None,
+    pushed_at: str | None,
+    now: datetime | None = None,
+) -> float:
+    """Velocity-first score (0-100) highlighting emerging <2,500-star repos for creators."""
+    ref = now or datetime.now(timezone.utc)
+    created_dt = parse_utc_date(created_at)
+    pushed_dt = parse_utc_date(pushed_at)
+
+    age_days = max(1.0, (ref - created_dt).total_seconds() / 86400.0) if created_dt else 365.0
+    velocity = stars / age_days
+    vel_pts = min(50.0, (math.log10(max(velocity * 10.0, 1.0)) / 3.0) * 50.0)
+
+    fork_ratio = forks / max(stars, 1)
+    fork_pts = min(20.0, fork_ratio * 80.0)
+
+    recency_pts = 15.0 if age_days <= 45 else (8.0 if age_days <= 120 else 2.0)
+    fresh_pts = 0.0
+    if pushed_dt:
+        days_push = max(0.0, (ref - pushed_dt).total_seconds() / 86400.0)
+        fresh_pts = 15.0 if days_push <= 7 else (10.0 if days_push <= 30 else 3.0)
+
+    return round(min(100.0, vel_pts + fork_pts + recency_pts + fresh_pts), 1)
+
+
 def classify_tier(*, stars: int, velocity: float, created_at: str | None, pushed_at: str | None, now: datetime | None = None) -> str:
     ref = now or datetime.now(timezone.utc)
     created_dt = parse_utc_date(created_at)

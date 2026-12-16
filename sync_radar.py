@@ -14,6 +14,7 @@ from typing import Any
 
 from ranker import (
     classify_tier,
+    compute_creator_score,
     compute_radar_score,
     infer_region_from_location,
     infer_topic,
@@ -30,6 +31,8 @@ SEARCH_QUERIES: tuple[tuple[str, str, int], ...] = (
     ("Systems & Rust", "language:rust stars:>15000", 25),
     ("Security", "topic:security stars:>6000", 20),
     ("Hidden Gems", "stars:2000..15000 pushed:>2026-10-01", 25),
+    ("Breakout AI (<2.5k)", "topic:ai stars:80..2500 pushed:>2026-11-01", 25),
+    ("New Rockets (<2k)", "created:>2026-10-01 stars:50..2000", 25),
 )
 
 
@@ -82,6 +85,13 @@ def normalize_repo_item(
         pushed_at=pushed_at,
         now=now,
     )
+    creator_score = compute_creator_score(
+        stars=stars,
+        forks=forks,
+        created_at=created_at,
+        pushed_at=pushed_at,
+        now=now,
+    )
     tier = classify_tier(
         stars=stars,
         velocity=velocity,
@@ -106,6 +116,7 @@ def normalize_repo_item(
         "open_issues": open_issues,
         "velocity": velocity,
         "radar_score": radar_score,
+        "creator_score": creator_score,
         "tier": tier,
         "license": license_name,
         "topics": topics,

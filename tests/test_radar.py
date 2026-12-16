@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from filter import filter_repos
-from ranker import classify_tier, compute_radar_score, infer_region_from_location, infer_topic
+from ranker import classify_tier, compute_creator_score, compute_radar_score, infer_region_from_location, infer_topic
 from stats import compute_stats
 from sync_radar import sync_radar
 from updater import apply_rank_deltas, format_rank_change
@@ -50,6 +50,15 @@ class TestRanker(unittest.TestCase):
             ),
             "Legendary",
         )
+
+        c_score = compute_creator_score(
+            stars=450,
+            forks=60,
+            created_at="2026-11-10T00:00:00Z",
+            pushed_at="2026-11-27T00:00:00Z",
+            now=now,
+        )
+        self.assertGreater(c_score, 65.0)
 
     def test_topic_and_region_inference(self) -> None:
         self.assertEqual(infer_topic("agent-kit", "Build autonomous LLM agents", "Python", ["llm"]), "AI & LLMs")
