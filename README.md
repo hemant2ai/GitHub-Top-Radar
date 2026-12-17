@@ -26,8 +26,8 @@
 <!-- RADAR_STATS:START -->
 - **Last Synced:** 2026-12-17 (UTC)
 - **Tracked Top Repositories:** 223
-- **Regions Covered:** Global (`128`), USA (`55`), Europe (`21`), APAC (`10`), India (`6`), Americas (`3`)
-- **Top Topics:** AI & LLMs (`133`), Web & Full-Stack (`30`), Python & Data (`21`), Systems & Rust (`13`), Open Source Tools (`9`), DevOps & Cloud (`8`)
+- **Regions Covered:** Global (`128`), USA (`56`), Europe (`21`), APAC (`10`), India (`6`), Americas (`2`)
+- **Top Topics:** AI & LLMs (`134`), Web & Full-Stack (`29`), Python & Data (`22`), Systems & Rust (`14`), Open Source Tools (`9`), DevOps & Cloud (`7`)
 <!-- RADAR_STATS:END -->
 
 ---
@@ -37,21 +37,21 @@
 <!-- RADAR_GLOBAL:START -->
 | # | Move | Repository | Topic | Region | Stars | Velocity | Radar Score | Tier |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | — | [morluto/rea](https://github.com/morluto/rea) | AI & LLMs | Global | 501,997 | 2031.08/day | **99.2** | `Rising Rocket` |
-| 2 | — | [openclaw/openclaw](https://github.com/openclaw/openclaw) | AI & LLMs | Global | 396,330 | 1022.09/day | **98.4** | `Legendary` |
-| 3 | — | [affaan-m/ECC](https://github.com/affaan-m/ECC) | AI & LLMs | Global | 324,009 | 972.54/day | **97.4** | `Rising Rocket` |
-| 4 | — | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | AI & LLMs | Global | 273,609 | 534.12/day | **97.2** | `Legendary` |
-| 5 | — | [mattpocock/skills](https://github.com/mattpocock/skills) | AI & LLMs | Global | 349,856 | 1104.61/day | **97.0** | `Rising Rocket` |
-| 6 | — | [obra/superpowers](https://github.com/obra/superpowers) | AI & LLMs | USA | 339,273 | 782.87/day | **96.9** | `Legendary` |
-| 7 | — | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | AI & LLMs | APAC | 296,234 | 2356.76/day | **96.7** | `Rising Rocket` |
-| 8 | — | [public-apis/public-apis](https://github.com/public-apis/public-apis) | Python & Data | Global | 505,199 | 128.77/day | **96.3** | `Legendary` |
-| 9 | — | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | AI & LLMs | Americas | 194,411 | 745.39/day | **96.0** | `Rising Rocket` |
-| 10 | — | [anomalyco/opencode](https://github.com/anomalyco/opencode) | AI & LLMs | Global | 233,628 | 392.42/day | **95.7** | `Legendary` |
-| 11 | — | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | Web & Full-Stack | USA | 460,317 | 105.2/day | **95.1** | `Legendary` |
-| 12 | — | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | Learning & Interviews | Global | 569,626 | 181.2/day | **94.7** | `Legendary` |
-| 13 | — | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | AI & LLMs | Global | 403,904 | 83.89/day | **94.4** | `Legendary` |
-| 14 | — | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | AI & LLMs | Global | 373,959 | 104.94/day | **94.4** | `Legendary` |
-| 15 | — | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | AI & LLMs | Global | 214,854 | 1141.89/day | **94.2** | `Rising Rocket` |
+| 1 | — | [morluto/rea](https://github.com/morluto/rea) | AI & LLMs | Global | 502,392 | 2030.04/day | **99.2** | `Rising Rocket` |
+| 2 | — | [openclaw/openclaw](https://github.com/openclaw/openclaw) | AI & LLMs | Global | 396,347 | 1021.28/day | **98.4** | `Legendary` |
+| 3 | — | [affaan-m/ECC](https://github.com/affaan-m/ECC) | AI & LLMs | Global | 324,134 | 971.98/day | **97.4** | `Rising Rocket` |
+| 4 | — | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | AI & LLMs | Global | 273,752 | 534.06/day | **97.2** | `Legendary` |
+| 5 | — | [mattpocock/skills](https://github.com/mattpocock/skills) | AI & LLMs | Global | 350,289 | 1104.85/day | **97.0** | `Rising Rocket` |
+| 6 | — | [obra/superpowers](https://github.com/obra/superpowers) | AI & LLMs | USA | 339,461 | 782.72/day | **96.9** | `Legendary` |
+| 7 | — | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | AI & LLMs | APAC | 296,459 | 2352.53/day | **96.7** | `Rising Rocket` |
+| 8 | — | [public-apis/public-apis](https://github.com/public-apis/public-apis) | Python & Data | Global | 505,237 | 128.77/day | **96.3** | `Legendary` |
+| 9 | — | [ultraworkers/claw-code](https://github.com/ultraworkers/claw-code) | AI & LLMs | Americas | 194,390 | 744.39/day | **96.0** | `Rising Rocket` |
+| 10 | — | [anomalyco/opencode](https://github.com/anomalyco/opencode) | AI & LLMs | Global | 233,734 | 392.38/day | **95.7** | `Legendary` |
+| 11 | — | [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) | Web & Full-Stack | USA | 460,321 | 105.2/day | **95.1** | `Legendary` |
+| 12 | — | [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) | Learning & Interviews | Global | 569,675 | 181.19/day | **94.7** | `Legendary` |
+| 13 | — | [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) | AI & LLMs | Global | 403,915 | 83.88/day | **94.4** | `Legendary` |
+| 14 | — | [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) | AI & LLMs | Global | 373,970 | 104.93/day | **94.4** | `Legendary` |
+| 15 | — | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | AI & LLMs | Global | 215,081 | 1141.14/day | **94.2** | `Rising Rocket` |
 <!-- RADAR_GLOBAL:END -->
 
 ---
@@ -61,16 +61,16 @@
 <!-- RADAR_RISING:START -->
 | # | Move | Repository | Topic | Region | Stars | Velocity | Radar Score | Tier |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | — | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | AI & LLMs | APAC | 296,234 | 2356.76/day | **96.7** | `Rising Rocket` |
-| 2 | — | [morluto/rea](https://github.com/morluto/rea) | AI & LLMs | Global | 501,997 | 2031.08/day | **99.2** | `Rising Rocket` |
-| 3 | — | [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | AI & LLMs | Global | 99,099 | 1186.61/day | **89.6** | `Rising Rocket` |
-| 4 | — | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | AI & LLMs | Global | 214,854 | 1141.89/day | **94.2** | `Rising Rocket` |
-| 5 | — | [mattpocock/skills](https://github.com/mattpocock/skills) | AI & LLMs | Global | 349,856 | 1104.61/day | **97.0** | `Rising Rocket` |
-| 6 | — | [storytold/photocraft](https://github.com/storytold/photocraft) | Systems & Rust | Global | 84,828 | 1092.79/day | **91.3** | `Rising Rocket` |
-| 7 | — | [openclaw/openclaw](https://github.com/openclaw/openclaw) | AI & LLMs | Global | 396,330 | 1022.09/day | **98.4** | `Legendary` |
-| 8 | — | [affaan-m/ECC](https://github.com/affaan-m/ECC) | AI & LLMs | Global | 324,009 | 972.54/day | **97.4** | `Rising Rocket` |
-| 9 | — | [obra/superpowers](https://github.com/obra/superpowers) | AI & LLMs | USA | 339,273 | 782.87/day | **96.9** | `Legendary` |
-| 10 | ▼ -1 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | AI & LLMs | Global | 241,611 | 745.64/day | **80.5** | `Rising Rocket` |
+| 1 | — | [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) | AI & LLMs | APAC | 296,459 | 2352.53/day | **96.7** | `Rising Rocket` |
+| 2 | — | [morluto/rea](https://github.com/morluto/rea) | AI & LLMs | Global | 502,392 | 2030.04/day | **99.2** | `Rising Rocket` |
+| 3 | — | [Ebony-Vinyl/dsh-our-free-model](https://github.com/Ebony-Vinyl/dsh-our-free-model) | AI & LLMs | Global | 99,244 | 1183.78/day | **89.6** | `Rising Rocket` |
+| 4 | — | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | AI & LLMs | Global | 215,081 | 1141.14/day | **94.2** | `Rising Rocket` |
+| 5 | — | [mattpocock/skills](https://github.com/mattpocock/skills) | AI & LLMs | Global | 350,289 | 1104.85/day | **97.0** | `Rising Rocket` |
+| 6 | — | [storytold/photocraft](https://github.com/storytold/photocraft) | Systems & Rust | Global | 84,889 | 1089.06/day | **91.3** | `Rising Rocket` |
+| 7 | — | [openclaw/openclaw](https://github.com/openclaw/openclaw) | AI & LLMs | Global | 396,347 | 1021.28/day | **98.4** | `Legendary` |
+| 8 | — | [affaan-m/ECC](https://github.com/affaan-m/ECC) | AI & LLMs | Global | 324,134 | 971.98/day | **97.4** | `Rising Rocket` |
+| 9 | — | [obra/superpowers](https://github.com/obra/superpowers) | AI & LLMs | USA | 339,461 | 782.72/day | **96.9** | `Legendary` |
+| 10 | — | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | AI & LLMs | Global | 241,656 | 745.04/day | **80.5** | `Rising Rocket` |
 <!-- RADAR_RISING:END -->
 
 ---
